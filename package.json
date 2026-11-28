@@ -5,7 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite",
-		"build": "vite build",
+		"build": "echo 'Static build ready'",
+		"build:react": "vite build",
 		"preview": "vite preview",
 		"reactbits": "jsrepo add",
 		"reactbits:list": "jsrepo list https://reactbits.dev/r"
