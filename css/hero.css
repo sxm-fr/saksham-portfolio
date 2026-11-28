@@ -1,0 +1,241 @@
+/* === HERO SECTION === */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+            background: transparent;
+        }
+        .hero-text-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            transform: translateY(-16vh); 
+            z-index: 5;
+        }
+        .blur-focus-text {
+            width: 100%;
+            max-width: 1350px;
+            aspect-ratio: 4 / 1;
+            height: auto;
+            display: block;
+            margin: 0 auto 15px auto;
+            opacity: 0;
+            filter: blur(25px);
+            transform: scale(1.15);
+            will-change: filter, opacity, transform;
+        }
+        @media (max-width: 768px) {
+            .blur-focus-text {
+                aspect-ratio: 2 / 1;
+            }
+        }
+        .blur-focus-text.animate {
+            animation: blurFocus 1.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        @keyframes blurFocus {
+            to {
+                opacity: 1;
+                filter: blur(0px);
+                transform: scale(1);
+            }
+        }
+        .dynamic-roles {
+            font-size: 1.5rem;
+            color: var(--cyan);
+            margin-bottom: 10px;
+            font-weight: 300;
+            opacity: 0;
+            transform: translateY(20px);
+            min-height: 36px; 
+        }
+        .blur-focus-text.animate ~ .dynamic-roles {
+            animation: fadeUp 1s forwards 0.8s; 
+        }
+        .dynamic-roles::after {
+            content: '|';
+            color: var(--cyan);
+            animation: blink 1s step-end infinite;
+            margin-left: 2px;
+        }
+        .quote {
+            font-size: 1.1rem;
+            color: #8892b0;
+            font-style: italic;
+            max-width: 600px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 3s;
+            margin-top: 10px; 
+        }
+        .scroll-down-container {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 15;
+            opacity: 0;
+            animation: fadeIn 1s forwards 3s; 
+        }
+        .scroll-indicator-text {
+            font-size: 0.65rem;
+            letter-spacing: 0.25em;
+            color: #8892b0;
+            font-family: monospace;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .scroll-line-track {
+            width: 1px;
+            height: 48px;
+            background-color: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            margin-top: 8px;
+        }
+        .scroll-line-glow {
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(to bottom, transparent, #00D4FF, transparent);
+            box-shadow: 0 0 8px #00D4FF;
+            animation: scrollGlow 1.8s infinite ease-in-out;
+        }
+
+        /* === ANIMATIONS === */
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        @keyframes scrollGlow {
+            0% { top: -100%; }
+            80%, 100% { top: 100%; }
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* === INFINITE SCROLLING TICKER === */
+        .glass-bar {
+            width: 100%;
+            min-height: 70px;
+            background: rgba(32, 18, 56, 0.45); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(192, 132, 252, 0.2);
+            border-bottom: 1px solid rgba(192, 132, 252, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+        }
+        .ticker-track {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            width: max-content;
+            animation: tickerFlow 25s linear infinite;
+        }
+        .ticker-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding-right: 40px;
+        }
+        .ticker-content span {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(182, 115, 236, 0.6); 
+            text-transform: uppercase;
+        }
+        .ticker-content .star {
+            color: #c084fc; 
+            font-size: 1.2rem;
+            text-shadow: 0 0 15px rgba(192, 132, 252, 0.8);
+        }
+        @keyframes tickerFlow {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* === ANIMATED ICON ARC BANNER === */
+        .icon-arc-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 10px 0;
+            min-height: 100px;
+            width: 100%;
+            position: absolute;
+            bottom: 35px;
+            left: 0;
+            z-index: 20;
+            overflow: visible; 
+        }
+        .icon-bubble {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: rgba(32, 18, 56, 0.45); 
+            border: 1px solid rgba(182, 115, 236, 0.25); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cyan);
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative; 
+            z-index: 2; 
+            animation: floatIcon 3.5s ease-in-out infinite;
+        }
+        .icon-bubble:hover {
+            background-color: rgba(182, 115, 236, 0.18);
+            border-color: var(--cyan);
+            color: #ffffff;
+            scale: 1.18;
+            box-shadow: 0 0 20px rgba(182, 115, 236, 0.5);
+            cursor: pointer;
+        }
+        .icon-bubble i,
+        .icon-bubble svg {
+            width: 26px;
+            height: 26px;
+        }
+        .icon-bubble:nth-child(1)  { animation-delay: -3.25s; }
+        .icon-bubble:nth-child(2)  { animation-delay: -3.00s; }
+        .icon-bubble:nth-child(3)  { animation-delay: -2.75s; }
+        .icon-bubble:nth-child(4)  { animation-delay: -2.50s; }
+        .icon-bubble:nth-child(5)  { animation-delay: -2.25s; }
+        .icon-bubble:nth-child(6)  { animation-delay: -2.00s; }
+        .icon-bubble:nth-child(7)  { animation-delay: -1.75s; }
+        .icon-bubble:nth-child(8)  { animation-delay: -1.50s; }
+        .icon-bubble:nth-child(9)  { animation-delay: -1.25s; }
+        .icon-bubble:nth-child(10) { animation-delay: -1.00s; }
+        .icon-bubble:nth-child(11) { animation-delay: -0.75s; }
+        .icon-bubble:nth-child(12) { animation-delay: -0.50s; }
+        .icon-bubble:nth-child(13) { animation-delay: -0.25s; }
+        .icon-bubble:nth-child(14) { animation-delay: 0s; }
+        @keyframes floatIcon {
+            0%, 100% { translate: 0 var(--base-y, 0px); }
+            50% { translate: 0 calc(var(--base-y, 0px) - 24px); }
+        }

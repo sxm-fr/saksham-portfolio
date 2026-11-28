@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Saksham | Portfolio Main Stylesheet
+   ========================================================================== */
+
+@import url('variables.css');
+@import url('cursor.css');
+@import url('background.css');
+@import url('navbar.css');
+@import url('hero.css');
+@import url('about.css');
+@import url('skills.css');
+@import url('projects.css');
+@import url('footer.css');

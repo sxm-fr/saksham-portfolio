@@ -1,0 +1,60 @@
+/* === CUSTOM CURSOR === */
+        body, a, button, [role="button"], input, select, textarea, .filter-btn, .skill-pill, .project-card, .scroll-down-container, .icon-bubble {
+            cursor: none !important;
+        }
+        .custom-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 12px;
+            height: 12px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate3d(0, 0, 0) translate(-50%, -50%);
+            transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                        height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+                        background-color 0.3s ease,
+                        opacity 0.1s ease;
+            mix-blend-mode: difference;
+            opacity: 1;
+            will-change: width, height, transform, opacity;
+        }
+        .custom-cursor.cursor-visible {
+            opacity: 1 !important;
+        }
+        .custom-cursor.is-hovered {
+            width: 90px;
+            height: 90px;
+            background-color: #ffffff;
+        }
+        .cursor-text {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #000000;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .custom-cursor.is-hovered .cursor-text {
+            opacity: 1;
+        }
+        .custom-cursor.is-grabbing {
+            width: 80px;
+            height: 80px;
+            background-color: #B673EC !important; 
+            mix-blend-mode: normal !important; 
+            box-shadow: 0 0 20px rgba(182, 115, 236, 0.6);
+        }
+        .custom-cursor.is-grabbing .cursor-text {
+            color: #ffffff !important;
+            opacity: 1 !important;
+        }

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <style>
+    .sj-stroke {
+      stroke: #111111;
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sj-stroke {
+        stroke: #FFFFFF;
+      }
+    }
+  </style>
+
+  
+  <path class="sj-stroke" d="M36 16 H22 C16.5 16 14 19.5 14 24 C14 28.5 17.5 31 24 31.5 C30.5 32 34 34.5 34 39.5 C34 44.5 30 48 24 48 H15" />
+
+  
+  <path class="sj-stroke" d="M45 16 V40 C45 45.5 41 49 35.5 49 C32.5 49 30 47.8 28.5 46" />
+</svg>

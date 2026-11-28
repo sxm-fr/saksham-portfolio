@@ -1,0 +1,26 @@
+{
+	"name": "saksham-portfolio",
+	"private": true,
+	"version": "1.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vite build",
+		"preview": "vite preview",
+		"reactbits": "jsrepo add",
+		"reactbits:list": "jsrepo list https://reactbits.dev/r"
+	},
+	"dependencies": {
+		"@vercel/analytics": "^2.0.1",
+		"framer-motion": "^14.14.0",
+		"lucide-react": "^1.82.0",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@jsrepo/transform-javascript": "^8.0.5",
+		"@vitejs/plugin-react": "^6.3.0",
+		"jsrepo": "^3.8.5",
+		"vite": "^8.4.0"
+	}
+}
