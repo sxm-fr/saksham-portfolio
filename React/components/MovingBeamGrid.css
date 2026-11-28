@@ -1,0 +1,176 @@
+.moving-beam-grid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+/* Common Beam Track */
+.beam-track {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Vertical Beams */
+.beam-track.beam-vertical {
+  width: 2px;
+  height: 150px;
+  transform: translateZ(0);
+}
+
+.beam-track.beam-vertical .beam-head {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(182, 115, 236, 0.6) 60%, #ffffff 100%);
+  box-shadow: 0 0 12px #B673EC, 0 0 24px rgba(182, 115, 236, 0.8);
+  border-radius: 999px;
+}
+
+[data-theme="light"] .beam-track.beam-vertical .beam-head {
+  background: linear-gradient(to bottom, transparent, rgba(114, 66, 42, 0.5) 60%, #4A2A1A 100%);
+  box-shadow: 0 0 10px rgba(114, 66, 42, 0.5);
+}
+
+/* Horizontal Beams */
+.beam-track.beam-horizontal {
+  height: 2px;
+  width: 150px;
+  transform: translateZ(0);
+}
+
+.beam-track.beam-horizontal .beam-head {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, transparent, rgba(182, 115, 236, 0.6) 60%, #ffffff 100%);
+  box-shadow: 0 0 12px #B673EC, 0 0 24px rgba(182, 115, 236, 0.8);
+  border-radius: 999px;
+}
+
+[data-theme="light"] .beam-track.beam-horizontal .beam-head {
+  background: linear-gradient(to right, transparent, rgba(166, 106, 69, 0.5) 60%, #72422A 100%);
+  box-shadow: 0 0 10px rgba(166, 106, 69, 0.5);
+}
+
+/* Specific Vertical Beam Positions & Animations */
+.beam-v-1 {
+  left: 20%;
+  animation: moveVerticalBeam 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 0.5s;
+}
+
+.beam-v-2 {
+  left: 50%;
+  animation: moveVerticalBeam 7.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 2.8s;
+}
+
+.beam-v-3 {
+  left: 80%;
+  animation: moveVerticalBeam 6.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 4.2s;
+}
+
+/* Specific Horizontal Beam Positions & Animations */
+.beam-h-1 {
+  top: 25%;
+  animation: moveHorizontalBeam 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 1.2s;
+}
+
+.beam-h-2 {
+  top: 55%;
+  animation: moveHorizontalBeam 8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 3.5s;
+}
+
+.beam-h-3 {
+  top: 85%;
+  animation: moveHorizontalBeam 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: 5s;
+}
+
+/* Keyframes */
+@keyframes moveVerticalBeam {
+  0% {
+    top: -160px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+  }
+}
+
+@keyframes moveHorizontalBeam {
+  0% {
+    left: -160px;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 110%;
+    opacity: 0;
+  }
+}
+
+/* Glowing Intersection Pings */
+.beam-ping {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 10px #B673EC, 0 0 20px #B673EC;
+  transform: translate(-50%, -50%);
+  animation: pingPulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[data-theme="light"] .beam-ping {
+  background: #72422A;
+  box-shadow: 0 0 8px rgba(114, 66, 42, 0.6);
+}
+
+.ping-1 {
+  left: 20%;
+  top: 25%;
+  animation-delay: 1s;
+}
+
+.ping-2 {
+  left: 50%;
+  top: 55%;
+  animation-delay: 3s;
+}
+
+.ping-3 {
+  left: 80%;
+  top: 85%;
+  animation-delay: 5s;
+}
+
+@keyframes pingPulse {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.6);
+  }
+}

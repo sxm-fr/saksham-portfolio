@@ -63,7 +63,6 @@
             position: relative;
             transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94),
                         box-shadow 0.45s ease;
-            cursor: none;
         }
         .project-card:hover {
             transform: translateY(-8px) scale(1.015);
@@ -187,7 +186,7 @@
             color: #B673EC;
             text-decoration: none;
             transition: color 0.3s ease, gap 0.3s ease;
-            cursor: none;
+            cursor: pointer;
         }
         .project-card-link:hover {
             color: #d4a3ff;
@@ -243,3 +242,49 @@
             .project-card { width: 280px; }
             .project-card-thumb { height: 150px; }
         }
+
+/* === LIGHT MODE OVERRIDES: PROJECTS === */
+[data-theme="light"] .projects-header h2 {
+    background: linear-gradient(135deg, #2B1A11 0%, #4A2A1A 50%, #72422A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .projects-header .projects-subtitle {
+    color: #4A2A1A;
+}
+[data-theme="light"] .project-card {
+    background: rgba(214, 187, 154, 0.4);
+    border: 1px solid rgba(166, 106, 69, 0.35);
+    box-shadow: 0 8px 32px rgba(43, 26, 17, 0.12);
+}
+[data-theme="light"] .project-card:hover {
+    border-color: #4A2A1A;
+    box-shadow: 0 16px 40px rgba(43, 26, 17, 0.2);
+}
+[data-theme="light"] .project-card-title {
+    color: #000000;
+}
+[data-theme="light"] .project-card-desc {
+    color: #000000;
+}
+[data-theme="light"] .project-tag {
+    background: rgba(166, 106, 69, 0.2);
+    border: 1px solid rgba(114, 66, 42, 0.3);
+    color: #2B1A11;
+}
+[data-theme="light"] .project-action-btn {
+    background: rgba(214, 187, 154, 0.6);
+    border: 1px solid rgba(166, 106, 69, 0.4);
+    color: #2B1A11;
+}
+[data-theme="light"] .project-action-btn:hover {
+    background: #4A2A1A;
+    color: #F5E6D3;
+}
+[data-theme="light"] .projects-progress-track {
+    background: rgba(74, 42, 26, 0.15);
+}
+[data-theme="light"] .projects-progress-fill {
+    background: linear-gradient(90deg, #4A2A1A, #72422A);
+}
+

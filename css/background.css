@@ -1,22 +1,66 @@
-/* === BACKGROUND CANVAS & DOTTED OVERLAY === */
-        #bg-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -2;
-            pointer-events: none;
-            background-color: #0a0a0c;
-        }
-        .bg-dots {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: -1;
-            pointer-events: none;
-            background-image: radial-gradient(var(--dot-color) var(--dot-size), transparent var(--dot-size));
-            background-size: var(--dot-space) var(--dot-space);
-        }
+/* === GALAXY & BACKGROUND CANVAS === */
+#galaxy-root {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -3;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                filter 0.8s ease,
+                visibility 0.9s ease;
+    will-change: transform, opacity, filter;
+}
+
+#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    pointer-events: none;
+    background-color: transparent;
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    filter: blur(0px);
+    transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1),
+                opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1),
+                filter 0.8s ease,
+                visibility 0.9s ease;
+    will-change: transform, opacity, filter;
+}
+
+/* On switching to light mode: galaxy animation moves away and is removed */
+[data-theme="light"] #galaxy-root {
+    transform: translate3d(50px, -130px, 0) scale(0.85);
+    opacity: 0;
+    filter: blur(14px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* In light mode: canvas displays Engineering Intelligence in #2B1A11 */
+[data-theme="light"] #bg-canvas {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+    filter: none;
+    visibility: visible;
+    pointer-events: none;
+}
+
+/* === MOVING BEAM GRID BACKGROUND === */
+#beam-grid-root {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -3;
+    pointer-events: none;
+    overflow: hidden;
+}
+

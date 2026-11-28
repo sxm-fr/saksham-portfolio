@@ -24,24 +24,72 @@
     <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.39/dist/lenis.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js"></script>
 
+    <!-- Early Theme Initializer -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
     <!-- Modular Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/react-bundle.css">
 </head>
 <body>
-    <!-- Background Canvas & Dotted Background Overlay -->
+    <!-- Background Elements -->
+    <div id="beam-grid-root"></div>
     <canvas id="bg-canvas"></canvas>
-    <div class="bg-dots"></div>
 
-    <!-- Custom Cursor -->
-    <div class="custom-cursor" id="custom-cursor">
-        <span class="cursor-text"></span>
-    </div>
+    <!-- Left Screen Controls (fav.svg logo + pure vector theme toggle) -->
+    <aside class="screen-left-controls" aria-label="Screen controls">
+        <a href="#home" class="screen-fav-link" title="Saksham Jaiswal" aria-label="Home">
+            <svg class="fav-svg-icon screen-fav" viewBox="0 0 64 64" fill="none">
+                <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+            </svg>
+        </a>
+        <button class="theme-toggle-pure" id="theme-toggle" aria-label="Toggle light and dark mode" title="Switch Theme">
+            <!-- Vector Moon (Dark mode / night) -->
+            <svg class="theme-vector-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <!-- Vector Sun (Light mode / day) -->
+            <svg class="theme-vector-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Right Screen Controls (Resume Link) -->
+    <aside class="screen-right-controls" aria-label="Resume link">
+        <a href="images/resume.pdf" target="_blank" rel="noopener noreferrer" class="screen-resume-btn" title="View Resume">
+            <span>Resume</span>
+            <svg class="resume-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+        </a>
+    </aside>
 
     <!-- The Notch Navigation -->
     <nav class="notch">
         <div class="notch-left">
-            <img src="images/profile.png" alt="Saksham" class="profile-pic">
-            <span class="nav-name">Saksham</span>
+            <a href="#home" class="notch-brand" aria-label="Home">
+                <svg class="fav-svg-icon notch-fav" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                    <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                    <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+                </svg>
+                <span class="notch-divider" aria-hidden="true">|</span>
+                <img src="images/profile.png" alt="Saksham" class="profile-pic">
+                <span class="nav-name">Saksham</span>
+            </a>
         </div>
         <ul class="nav-links">
             <li><a href="#ideas">Ideas</a></li>
@@ -53,6 +101,8 @@
 
     <!-- Hero Section -->
     <header class="hero" id="home">
+        <!-- Animated Grid Scan Effect Background -->
+        <div id="gridscan-root" class="hero-gridscan-bg" aria-hidden="true"></div>
         <div class="hero-text-container">
             <div id="hero-text-trigger" class="blur-focus-text animate" style="pointer-events: none;"></div>
             <div class="dynamic-roles" id="roles-typewriter"></div>
@@ -142,6 +192,12 @@
                     </button>
                 </div>
             </div>
+
+            <!-- Intro Section Photo beside Intro Box -->
+            <div class="about-visual" id="aboutVisual">
+                <img src="images/saksham-cutout.png" alt="Saksham">
+            </div>
+
             <div class="intro-right-card">
                 <p class="intro-text" id="introBio">
                     I'm Saksham— a Data Science Enthusiast who blends creativity, technology, and a little vibe-coding into experiences that feel genuinely human.
@@ -318,16 +374,19 @@
                 Back to top ↑
             </button>
         </div>
+        <div class="footer-big-signature" aria-hidden="true">
+            <p class="signature-poster">SAKSHAM JAISWAL</p>
+        </div>
     </footer>
 
 
     <!-- Custom Modular Scripts -->
     <script src="js/main.js"></script>
-    <script src="js/cursor.js"></script>
     <script src="js/typewriter.js"></script>
     <script src="js/about.js"></script>
     <script src="js/background.js"></script>
     <script src="js/skills.js"></script>
     <script src="js/projects.js"></script>
+    <script src="js/react-bundle.js"></script>
 </body>
 </html>

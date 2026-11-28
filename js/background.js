@@ -1,7 +1,7 @@
 // === BACKGROUND CANVAS STARDUST & 3D HELIX LOGIC ===
 // --- Background Canvas Stardust Logic ---
         const canvas = document.getElementById('bg-canvas');
-        const ctx = canvas.getContext('2d', { alpha: false }); 
+        const ctx = canvas.getContext('2d', { alpha: true }); 
 
         let width = canvas.width = window.innerWidth;
         let height = canvas.height = window.innerHeight;
@@ -203,8 +203,7 @@
 
         function animateBackground(timestamp) {
             const time = timestamp * 0.001 || 0;
-            ctx.fillStyle = '#0a0a0c';
-            ctx.fillRect(0, 0, width, height);
+            ctx.clearRect(0, 0, width, height);
 
             const progress = scrollAnim.progress;
             const trigger = document.getElementById('hero-text-trigger');
@@ -214,7 +213,8 @@
             const rect2 = footerTitle ? footerTitle.getBoundingClientRect() : { left: width*0.1, top: height*0.35, width: width*0.8, height: height*0.25 };
             const bottomCenter = { x: rect2.left + rect2.width / 2, y: rect2.top + rect2.height / 2 };
 
-            ctx.globalCompositeOperation = 'lighter';
+            const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+            ctx.globalCompositeOperation = isLight ? 'source-over' : 'lighter';
             const offsetWeight = Math.sin(progress * Math.PI);
             let helixWeight = smoothstep(0.18, 0.42, progress);
 
@@ -289,16 +289,16 @@
                 const drawY = baseY + finalOffsetY * scatterBoost;
 
                 if (p.isLeftover && i === 1199) {
-                    ctx.fillStyle = '#ffffff';
+                    ctx.fillStyle = isLight ? '#2B1A11' : '#ffffff';
                     ctx.globalAlpha = 1.0;
                     ctx.beginPath();
                     ctx.arc(drawX, drawY, 4.5, 0, Math.PI * 2);
                     ctx.fill();
                 } else {
-                    ctx.fillStyle = p.color;
-                    ctx.globalAlpha = renderAlpha;
+                    ctx.fillStyle = isLight ? '#2B1A11' : p.color;
+                    ctx.globalAlpha = isLight ? Math.min(1.0, renderAlpha * 2.2) : renderAlpha;
                     ctx.beginPath();
-                    ctx.arc(drawX, drawY, renderSize, 0, Math.PI * 2);
+                    ctx.arc(drawX, drawY, isLight ? renderSize * 1.15 : renderSize, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }

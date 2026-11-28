@@ -69,3 +69,16 @@
             }, { threshold: 0.1 });
             rightObserver.observe(introRightCard);
         }
+
+        const aboutVisual = document.querySelector('.about-visual');
+        if (aboutVisual) {
+            const visualObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        aboutVisual.classList.add('reveal-active');
+                        visualObserver.unobserve(aboutVisual); // Bulge in once on visit, then constant through
+                    }
+                });
+            }, { threshold: 0.1 });
+            visualObserver.observe(aboutVisual);
+        }

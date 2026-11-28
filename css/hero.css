@@ -9,6 +9,23 @@
             position: relative;
             padding: 0 20px;
             background: transparent;
+            overflow: hidden;
+        }
+        .hero-gridscan-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            opacity: 0.75;
+            visibility: visible;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        [data-theme="light"] .hero-gridscan-bg {
+            opacity: 0.65;
+            visibility: visible;
         }
         .hero-text-container {
             display: flex;
@@ -239,3 +256,39 @@
             0%, 100% { translate: 0 var(--base-y, 0px); }
             50% { translate: 0 calc(var(--base-y, 0px) - 24px); }
         }
+
+/* === LIGHT MODE OVERRIDES: HERO === */
+[data-theme="light"] .quote {
+    color: #000000;
+}
+[data-theme="light"] .dynamic-roles {
+    color: #4A2A1A;
+}
+[data-theme="light"] .icon-bubble {
+    background: rgba(214, 187, 154, 0.65);
+    border: 1px solid rgba(166, 106, 69, 0.4);
+    color: #2B1A11;
+    box-shadow: 0 4px 15px rgba(43, 26, 17, 0.12);
+}
+[data-theme="light"] .glass-bar {
+    background: rgba(214, 187, 154, 0.45);
+    border-top: 1px solid rgba(166, 106, 69, 0.3);
+    border-bottom: 1px solid rgba(166, 106, 69, 0.3);
+}
+[data-theme="light"] .ticker-content span {
+    color: #000000;
+}
+[data-theme="light"] .ticker-content .star {
+    color: #72422A;
+}
+[data-theme="light"] .scroll-indicator-text {
+    color: #4A2A1A;
+}
+[data-theme="light"] .scroll-line-track {
+    background: rgba(74, 42, 26, 0.2);
+}
+[data-theme="light"] .scroll-line-glow {
+    background: #4A2A1A;
+    box-shadow: 0 0 10px #4A2A1A;
+}
+

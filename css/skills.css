@@ -75,3 +75,29 @@
             background: linear-gradient(135deg, var(--magenta), #aa00ff);
             box-shadow: 0 5px 25px rgba(255, 0, 234, 0.6);
         }
+
+/* === LIGHT MODE OVERRIDES: SKILLS === */
+[data-theme="light"] .section-title {
+    background: linear-gradient(90deg, #2B1A11, #4A2A1A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+[data-theme="light"] .game-box {
+    background: rgba(214, 187, 154, 0.3);
+    border: 2px dashed rgba(166, 106, 69, 0.6);
+    box-shadow: inset 0 0 30px rgba(43, 26, 17, 0.08);
+}
+[data-theme="light"] .game-box::before {
+    color: rgba(74, 42, 26, 0.25);
+}
+[data-theme="light"] .skill-pill {
+    background: linear-gradient(135deg, #72422A, #A66A45);
+    color: #F5E6D3;
+    border: 1px solid #4A2A1A;
+    box-shadow: 0 5px 15px rgba(74, 42, 26, 0.3);
+}
+[data-theme="light"] .skill-pill:active {
+    background: linear-gradient(135deg, #2B1A11, #4A2A1A);
+    box-shadow: 0 5px 25px rgba(43, 26, 17, 0.4);
+}
+

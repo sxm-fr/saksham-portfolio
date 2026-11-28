@@ -1,89 +1,409 @@
 /* === THE NOTCH (NAVIGATION) === */
-        .notch {
-            position: fixed;
-            top: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 85%;
-            max-width: 700px;
-            background: var(--notch-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 10px 25px;
-            z-index: 1000;
-            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .notch.scrolled {
-            padding: 8px 5vw;
-            background: transparent;
-            backdrop-filter: none;
-            -webkit-backdrop-filter: none;
-            border-bottom-color: transparent;
-            box-shadow: none;
-        }
-        .notch-left {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .profile-pic {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(45deg, var(--cyan), var(--magenta));
-            border: 2px solid #fff;
-            object-fit: cover;
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
-        .notch.scrolled .profile-pic {
-            width: 28px;
-            height: 28px;
-            border-width: 1.5px;
-        }
-        .nav-name {
-            font-weight: 800;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-            background: linear-gradient(90deg, var(--cyan), var(--magenta));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 600;
-            transition: color 0.3s;
-            text-transform: uppercase;
-            position: relative;
-        }
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 2px;
-            bottom: -4px;
-            left: 0;
-            background-color: var(--cyan);
-            transform: scaleX(0);
-            transform-origin: bottom right;
-            transition: transform 0.3s ease-out;
-        }
-        .nav-links a:hover {
-            color: var(--cyan);
-        }
-        .nav-links a:hover::after {
-            transform: scaleX(1);
-            transform-origin: bottom left;
-        }
+.notch {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 85%;
+    max-width: 720px;
+    background: var(--notch-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.notch.scrolled {
+    padding: 8px 5vw;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+    box-shadow: none;
+}
+
+[data-theme="light"] .notch {
+    background: var(--notch-bg); /* #D6BB9A */
+    border: 1px solid rgba(74, 42, 26, 0.25);
+    box-shadow: 0 10px 30px rgba(74, 42, 26, 0.12);
+}
+
+[data-theme="light"] .notch.scrolled {
+    background: rgba(214, 187, 154, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(74, 42, 26, 0.2);
+    box-shadow: 0 8px 24px rgba(74, 42, 26, 0.15);
+}
+
+.notch-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notch-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: inherit;
+}
+
+.notch-divider {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.35);
+    user-select: none;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    transition: color 0.3s ease;
+}
+
+[data-theme="light"] .notch-divider {
+    color: rgba(74, 42, 26, 0.45);
+}
+
+.profile-pic {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(45deg, var(--cyan), var(--magenta));
+    border: 2px solid #fff;
+    object-fit: cover;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+[data-theme="light"] .profile-pic {
+    border: 2px solid #4A2A1A;
+}
+
+.notch.scrolled .profile-pic {
+    width: 28px;
+    height: 28px;
+    border-width: 1.5px;
+}
+
+.nav-name {
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+}
+
+[data-theme="light"] .nav-name {
+    background: linear-gradient(90deg, #2B1A11, #4A2A1A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--nav-text, #ccc);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px;
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--nav-underline, var(--cyan));
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--text-main);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+    background-color: var(--nav-underline, var(--cyan));
+}
+
+/* Light mode specific nav link styles */
+[data-theme="light"] .nav-links a {
+    color: #000000; /* #000000 for Text */
+    font-family: 'Agrave Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-theme="light"] .nav-links a:hover,
+[data-theme="light"] .nav-links a.active {
+    color: #000000;
+}
+
+/* #4A2A1A: underline below status bar's texts to show current section */
+[data-theme="light"] .nav-links a::after {
+    background-color: var(--nav-underline);
+    height: 2.5px;
+}
+
+[data-theme="light"] .nav-links a:hover::after,
+[data-theme="light"] .nav-links a.active::after {
+    background-color: var(--nav-underline);
+}
+
+/* === LEFT SCREEN CONTROLS & MINIMAL VECTOR THEME TOGGLE === */
+.screen-left-controls {
+    position: fixed;
+    left: 28px;
+    top: 20px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.screen-fav-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    line-height: 0;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.screen-fav-link:hover {
+    transform: scale(1.1);
+}
+
+/* fav.svg Vector Logo Styling */
+.fav-svg-icon {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+.fav-svg-icon.notch-fav {
+    width: 24px;
+    height: 24px;
+}
+
+.fav-svg-icon .sj-bold {
+    stroke: #FFFFFF;
+    stroke-width: 7.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.3s ease;
+}
+
+[data-theme="light"] .fav-svg-icon .sj-bold {
+    stroke: #2B1A11;
+}
+
+.fav-svg-icon .moon-brown {
+    fill: #B47B56;
+}
+
+/* Pure Vector Theme Toggle (No track, no thumb - just clean vector icon) */
+.theme-toggle-pure {
+    background: transparent;
+    border: none;
+    padding: 6px;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #FFFFFF;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                color 0.3s ease,
+                background-color 0.3s ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle-pure:hover {
+    transform: scale(1.15) rotate(12deg);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-toggle-pure:active {
+    transform: scale(0.92);
+}
+
+[data-theme="light"] .theme-toggle-pure {
+    color: #2B1A11;
+}
+
+[data-theme="light"] .theme-toggle-pure:hover {
+    background: rgba(74, 42, 26, 0.08);
+    transform: scale(1.15) rotate(15deg);
+}
+
+.theme-vector-icon {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2px;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+/* Dark Mode (default): display moon vector icon */
+:root:not([data-theme="light"]) .theme-toggle-pure .sun-icon {
+    display: none !important;
+}
+
+:root:not([data-theme="light"]) .theme-toggle-pure .moon-icon {
+    display: block !important;
+}
+
+/* Light Mode: display sun vector icon */
+[data-theme="light"] .theme-toggle-pure .moon-icon {
+    display: none !important;
+}
+
+[data-theme="light"] .theme-toggle-pure .sun-icon {
+    display: block !important;
+}
+
+/* === RIGHT SCREEN CONTROLS (RESUME LINK) === */
+.screen-right-controls {
+    position: fixed;
+    right: 28px;
+    top: 20px;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+}
+
+.screen-resume-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    user-select: none;
+}
+
+.screen-resume-btn:hover {
+    transform: scale(1.06);
+    background: rgba(255, 255, 255, 0.16);
+    border-color: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    color: #FFFFFF;
+}
+
+.screen-resume-btn:active {
+    transform: scale(0.95);
+}
+
+.resume-arrow-icon {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.25s ease;
+}
+
+.screen-resume-btn:hover .resume-arrow-icon {
+    transform: translate(2px, -2px);
+}
+
+/* Light mode styling for resume link */
+[data-theme="light"] .screen-resume-btn {
+    color: #000000;
+    font-family: 'Agrave Pro', 'Plus Jakarta Sans', sans-serif;
+    background: rgba(214, 187, 154, 0.7);
+    border: 1px solid rgba(74, 42, 26, 0.3);
+    box-shadow: 0 4px 16px rgba(74, 42, 26, 0.12);
+}
+
+[data-theme="light"] .screen-resume-btn:hover {
+    background: rgba(214, 187, 154, 0.95);
+    border-color: #4A2A1A;
+    color: #000000;
+    box-shadow: 0 6px 20px rgba(74, 42, 26, 0.18);
+}
+
+/* Responsive adjustments */
+@media (max-width: 850px) {
+    .screen-left-controls {
+        left: 18px;
+        top: auto;
+        bottom: 22px;
+        background: rgba(13, 13, 20, 0.75);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .screen-right-controls {
+        right: 18px;
+        top: auto;
+        bottom: 22px;
+    }
+
+    .screen-resume-btn {
+        padding: 6px 14px;
+        font-size: 0.78rem;
+    }
+
+    [data-theme="light"] .screen-left-controls {
+        background: rgba(214, 187, 154, 0.85);
+        border: 1px solid rgba(74, 42, 26, 0.25);
+        box-shadow: 0 8px 24px rgba(74, 42, 26, 0.15);
+    }
+
+    .notch {
+        width: 92%;
+        padding: 8px 16px;
+    }
+    .nav-links {
+        gap: 12px;
+    }
+    .nav-links a {
+        font-size: 0.78rem;
+    }
+    .nav-name {
+        font-size: 1rem;
+    }
+}
+

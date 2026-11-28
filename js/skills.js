@@ -107,21 +107,6 @@
             mouse.element.removeEventListener("mousewheel", mouse.mousewheel);
             mouse.element.removeEventListener("DOMMouseScroll", mouse.mousewheel);
 
-            Matter.Events.on(mouseConstraint, 'startdrag', () => {
-                isDraggingPill = true;
-                if (cursor) {
-                    cursor.classList.add('is-grabbing', 'is-hovered');
-                    if (cursorText) cursorText.textContent = 'GRABBING';
-                }
-            });
-            Matter.Events.on(mouseConstraint, 'enddrag', () => {
-                isDraggingPill = false;
-                if (cursor) {
-                    cursor.classList.remove('is-grabbing', 'is-hovered');
-                    if (cursorText) cursorText.textContent = '';
-                }
-            });
-
             function updatePositions() {
                 if (!isLoopRunning) return;
                 capsuleBodies.forEach(body => {

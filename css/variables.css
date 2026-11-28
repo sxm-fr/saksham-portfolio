@@ -1,24 +1,74 @@
 /* === BASE STYLES & VARIABLES === */
-        :root {
-            --bg-color: #0a0a0c;
-            --text-main: #ffffff;
-            --cyan: #B673EC;
-            --magenta: #000000;
-            --notch-bg: #201238;
-            --dot-color: rgba(255, 255, 255, 0.08);
-            --dot-size: 1.2px;
-            --dot-space: 32px;
-        }
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            cursor: none; /* Hide default cursor */
-        }
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            overflow-x: hidden;
-            scroll-behavior: smooth;
-        }
+:root {
+    --bg-color: #0a0a0c;
+    --text-main: #ffffff;
+    --cyan: #B673EC;
+    --magenta: #000000;
+    --notch-bg: #201238;
+    --nav-underline: #B673EC;
+    --nav-text: #cccccc;
+    --font-family: 'Plus Jakarta Sans', sans-serif;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --title-color: #ffffff;
+    --subtitle-color: rgba(255, 255, 255, 0.45);
+    --dot-color: rgba(255, 255, 255, 0.08);
+    --dot-size: 1.2px;
+    --dot-space: 28px;
+}
+
+/* === LIGHT MODE PALETTE ===
+   Palette: #2B1A11, #4A2A1A, #72422A, #A66A45, #D6BB9A, #F5E6D3
+   Assignments:
+   #F5E6D3: background
+   #D6BB9A: status bar
+   #4A2A1A: underline below status bar's texts to show current section
+   #000000: for Text (family: Agrave Pro)
+*/
+[data-theme="light"] {
+    --bg-color: #F5E6D3;
+    --notch-bg: #D6BB9A;
+    --text-main: #000000;
+    --nav-underline: #4A2A1A;
+    --nav-text: #000000;
+    --cyan: #72422A;
+    --magenta: #2B1A11;
+    --accent-1: #2B1A11;
+    --accent-2: #4A2A1A;
+    --accent-3: #72422A;
+    --accent-4: #A66A45;
+    --accent-5: #D6BB9A;
+    --accent-6: #F5E6D3;
+    --font-family: 'Agrave Pro', 'Plus Jakarta Sans', sans-serif;
+    --card-bg: rgba(214, 187, 154, 0.35);
+    --card-border: rgba(166, 106, 69, 0.35);
+    --title-color: #000000;
+    --subtitle-color: #4A2A1A;
+    --dot-color: #2B1A11;
+    --dot-size: 1.2px;
+    --dot-space: 28px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+}
+
+a {
+    text-decoration-color: var(--nav-underline);
+}
+
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    scroll-behavior: smooth;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
