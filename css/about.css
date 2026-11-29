@@ -279,8 +279,27 @@
             object-fit: contain;
             object-position: bottom;
 
-            mix-blend-mode: screen;
+            mix-blend-mode: normal;
             pointer-events: none;
+            transition: opacity 0.45s ease, visibility 0.45s ease;
+        }
+
+        .about-visual .intro-photo-dark {
+            opacity: 1;
+            visibility: visible;
+        }
+        .about-visual .intro-photo-light {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        [data-theme="light"] .about-visual .intro-photo-dark {
+            opacity: 0;
+            visibility: hidden;
+        }
+        [data-theme="light"] .about-visual .intro-photo-light {
+            opacity: 1;
+            visibility: visible;
         }
 
         @media (max-width: 900px) {
@@ -406,8 +425,7 @@
 .how-i-work-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.08);
     position: relative;
     background: rgba(13, 13, 20, 0.35);
     backdrop-filter: blur(12px);
@@ -499,8 +517,7 @@
 }
 
 [data-theme="light"] .how-i-work-grid {
-    border-top: 1px solid rgba(166, 106, 69, 0.25);
-    border-bottom: 1px solid rgba(166, 106, 69, 0.25);
+    border: 1px solid rgba(166, 106, 69, 0.25);
     background: rgba(214, 187, 154, 0.22);
 }
 
