@@ -21,8 +21,7 @@
             z-index: 5;
             padding: 0 20px;
         }
-        .hero-title,
-        .blur-focus-text {
+        .hero-title {
             width: 100%;
             max-width: 1250px;
             height: clamp(75px, 9.5vw, 135px);
@@ -32,10 +31,9 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            opacity: 0;
-            filter: blur(20px);
-            transform: scale(1.06) translateY(8px);
-            will-change: filter, opacity, transform;
+            opacity: 1;
+            filter: none;
+            transform: none;
             user-select: text;
         }
         .hero-title-fallback {
@@ -58,8 +56,7 @@
                 transform: translateY(-5vh);
                 padding: 0 16px;
             }
-            .hero-title,
-            .blur-focus-text {
+            .hero-title {
                 height: clamp(45px, 10vw, 65px);
                 margin-bottom: 14px;
             }
@@ -67,17 +64,6 @@
                 font-size: clamp(1.8rem, 7.5vw, 2.8rem);
                 line-height: 1.14;
                 letter-spacing: -0.02em;
-            }
-        }
-        .hero-title.animate,
-        .blur-focus-text.animate {
-            animation: blurFocus 1.3s cubic-bezier(0.19, 1, 0.22, 1) forwards;
-        }
-        @keyframes blurFocus {
-            to {
-                opacity: 1;
-                filter: blur(0px);
-                transform: scale(1) translateY(0);
             }
         }
         .dynamic-roles {
@@ -108,17 +94,32 @@
             animation: fadeIn 1s forwards 3s;
             margin-top: 10px; 
         }
+        #hero-quote-root {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-quote-blur {
+            font-size: 1.1rem;
+            font-style: italic;
+            max-width: 650px;
+            margin: 10px auto 0 auto;
+            line-height: 1.5;
+            text-align: center;
+        }
+        [data-theme="light"] .hero-quote-blur {
+            color: #2B1A11 !important;
+        }
         .scroll-down-container {
             position: absolute;
             bottom: 25px;
             left: 50%;
-            transform: translateX(-50%);
+            translate: -50% 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             z-index: 15;
-            opacity: 0;
-            animation: fadeIn 1s forwards 3s; 
         }
         .scroll-indicator-text {
             font-size: 0.65rem;

@@ -828,14 +828,6 @@ const TechText = ({
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const glyph of glyphs) {
-        const moved = Math.hypot(glyph.offset.x, glyph.offset.y);
-        if (moved > 1) {
-          ctx.globalAlpha = Math.min(1, moved / 24) * 0.55;
-          blit(ctx, glyph.dashes, 0, 0, 0, 0);
-          ctx.globalAlpha = 1;
-        }
-      }
       if (introducing && introKind === 'metrics') {
         drawLines(s, view, accent, 1 - smoothstep(0.84, 1, progress), k =>
           smoothstep(0.02 + 0.04 * k, 0.2 + 0.04 * k, progress)

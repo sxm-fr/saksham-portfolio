@@ -92,17 +92,58 @@
     border-width: 1.5px;
 }
 
+/* Navbar brand name typography & TextType styles */
 .nav-name {
     font-weight: 800;
     font-size: 1.15rem;
     letter-spacing: 0.5px;
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    min-width: 82px;
+}
+
+.nav-name .text-type {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    font-size: 1.15rem;
+    letter-spacing: 0.5px;
+    font-family: inherit;
+    line-height: 1;
+}
+
+.nav-name .text-type__content {
     background: linear-gradient(90deg, var(--cyan), var(--magenta));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    background-clip: text;
+    display: inline-block;
 }
 
-[data-theme="light"] .nav-name {
+[data-theme="light"] .nav-name .text-type__content {
+    background: linear-gradient(90deg, #2B1A11, #4A2A1A);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.nav-name .text-type__cursor {
+    color: var(--cyan);
+}
+
+[data-theme="light"] .nav-name .text-type__cursor {
+    color: #4A2A1A;
+}
+
+.nav-name:not(:has(.text-type)) {
+    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .nav-name:not(:has(.text-type)) {
     background: linear-gradient(90deg, #2B1A11, #4A2A1A);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -199,7 +240,32 @@
     transform: scale(1.1);
 }
 
-/* fav.svg Vector Logo Styling */
+/* fav.svg Vector & Image Logo Styling */
+.fav-icon-dark {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+/* Dark Mode (default): show dark image emblem, hide light vector */
+:root:not([data-theme="light"]) .screen-fav-link .fav-icon-light {
+    display: none !important;
+}
+
+:root:not([data-theme="light"]) .screen-fav-link .fav-icon-dark {
+    display: block !important;
+}
+
+/* Light Mode: show light vector, hide dark image emblem */
+[data-theme="light"] .screen-fav-link .fav-icon-dark {
+    display: none !important;
+}
+
+[data-theme="light"] .screen-fav-link .fav-icon-light {
+    display: block !important;
+}
+
 .fav-svg-icon {
     display: block;
     width: 28px;
@@ -224,6 +290,11 @@
 }
 
 .fav-svg-icon .moon-brown {
+    fill: #8C5BF5;
+    transition: fill 0.3s ease;
+}
+
+[data-theme="light"] .fav-svg-icon .moon-brown {
     fill: #B47B56;
 }
 

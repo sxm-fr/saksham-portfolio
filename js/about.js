@@ -44,7 +44,12 @@
                     void bioText.offsetWidth;
 
                     bioText.classList.remove('swap-in-start');
-                    if (introRightCard) introRightCard.classList.add('reveal-active');
+                    if (introRightCard) {
+                        introRightCard.classList.add('reveal-active');
+                        if (window.triggerPageAnimatedPulse) {
+                            window.triggerPageAnimatedPulse(introRightCard);
+                        }
+                    }
                 }, 300);
             });
         });

@@ -66,6 +66,8 @@ function initScrollSpy() {
     const sectionIds = ['home', 'about', 'ideas', 'projects', 'contacts'];
 
     function updateActiveSection() {
+        const navLinks = document.querySelectorAll('.nav-links a');
+        if (!navLinks.length) return;
         const scrollPosition = window.scrollY + 220; // Offset for status bar
         const docHeight = document.documentElement.scrollHeight;
         const windowHeight = window.innerHeight;

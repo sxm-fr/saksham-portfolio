@@ -45,10 +45,11 @@
     <div id="beam-grid-root"></div>
     <canvas id="bg-canvas"></canvas>
 
-    <!-- Left Screen Controls (fav.svg logo + pure vector theme toggle) -->
+    <!-- Left Screen Controls (Logo + pure vector theme toggle) -->
     <aside class="screen-left-controls" aria-label="Screen controls">
         <a href="#home" class="screen-fav-link" title="Saksham Jaiswal" aria-label="Home">
-            <svg class="fav-svg-icon screen-fav" viewBox="0 0 64 64" fill="none">
+            <img src="images/fav-dark.png" alt="Saksham" class="fav-icon-dark" width="28" height="28">
+            <svg class="fav-svg-icon screen-fav fav-icon-light" viewBox="0 0 64 64" fill="none">
                 <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
                 <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
                 <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
@@ -70,7 +71,7 @@
     <!-- Right Screen Controls (Resume Link) -->
     <aside class="screen-right-controls" aria-label="Resume link">
         <a href="images/resume.pdf" target="_blank" rel="noopener noreferrer" class="screen-resume-btn" title="View Resume">
-            <span>Resume</span>
+            <span class="nav-shuffle-text" data-text="Resume">Resume</span>
             <svg class="resume-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17L17 7M17 7H7M17 7V17"/>
             </svg>
@@ -88,28 +89,30 @@
                 </svg>
                 <span class="notch-divider" aria-hidden="true">|</span>
                 <img src="images/profile.png" alt="Saksham" class="profile-pic">
-                <span class="nav-name">Saksham</span>
+                <span class="nav-name" id="nav-name-root"></span>
             </a>
         </div>
         <ul class="nav-links">
-            <li><a href="#ideas">Ideas</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#contacts">Contacts</a></li>
+            <li><a href="#ideas"><span class="nav-shuffle-text" data-text="Ideas">Ideas</span></a></li>
+            <li><a href="#projects"><span class="nav-shuffle-text" data-text="Projects">Projects</span></a></li>
+            <li><a href="#about"><span class="nav-shuffle-text" data-text="About">About</span></a></li>
+            <li><a href="#contacts"><span class="nav-shuffle-text" data-text="Contacts">Contacts</span></a></li>
         </ul>
     </nav>
 
     <!-- Hero Section -->
     <header class="hero" id="home">
         <div class="hero-text-container">
-            <div id="hero-title-root" class="hero-title blur-focus-text animate">
+            <div id="hero-title-root" class="hero-title">
                 <h1 id="hero-title" class="hero-title-fallback">Engineering Intelligence</h1>
             </div>
             <div class="dynamic-roles" id="roles-typewriter"></div>
-            <p class="quote">"Transforming complex algorithms into elegant logic, and raw data into powerful insights."</p>
+            <div id="hero-quote-root">
+                <p class="quote">"Transforming complex algorithms into elegant logic, and raw data into powerful insights."</p>
+            </div>
         </div>
         <!-- Animated Icon Arc Banner -->
-        <div class="icon-arc-container">
+        <div class="icon-arc-container" data-animated-content data-animated-distance="30" data-animated-blur="6" data-animated-delay="0.15">
           <div class="icon-bubble" style="--base-y: 25px;"><i data-lucide="copy"></i></div>
           <div class="icon-bubble" style="--base-y: 12px;"><i data-lucide="arrow-right-to-line"></i></div>
           <div class="icon-bubble" style="--base-y: 0px;"><i data-lucide="code-2"></i></div>
@@ -142,7 +145,7 @@
           <div class="icon-bubble" style="--base-y: 32px;"><i data-lucide="command"></i></div>
           <div class="icon-bubble" style="--base-y: 36px;"><i data-lucide="wand-2"></i></div>
         </div>
-        <div class="scroll-down-container">
+        <div class="scroll-down-container" data-animated-content data-animated-distance="20" data-animated-blur="4" data-animated-delay="0.3">
             <span class="scroll-indicator-text">SCROLL</span>
             <div class="scroll-line-track">
                 <div class="scroll-line-glow"></div>
@@ -174,7 +177,7 @@
 
     <!-- Intro / About Section -->
     <section class="intro-section" id="about">
-        <div class="intro-container">
+        <div class="intro-container" data-animated-content data-animated-distance="45" data-animated-blur="8" data-animated-scale="0.97">
             <div class="intro-left" id="scrollRevealLeft">
                 <h1 class="intro-title">INTRO</h1>
                 <div class="filter-menu">
@@ -208,8 +211,8 @@
 
     <!-- Ideas/Projects/About/Skills Interactive Section -->
     <section class="section" id="ideas">
-        <h2 class="section-title">My Technical Arsenal</h2>
-        <div class="game-box skills-container" id="gameBox">
+        <h2 class="section-title" data-animated-content data-animated-distance="35" data-animated-blur="6">My Technical Arsenal</h2>
+        <div class="game-box skills-container" id="gameBox" data-animated-content data-animated-distance="45" data-animated-blur="8" data-animated-scale="0.97">
             <div class="skill-pill skill-capsule">C Programming</div>
             <div class="skill-pill skill-capsule">python</div>
             <div class="skill-pill skill-capsule">MYSQL</div>
@@ -231,9 +234,11 @@
     <!-- PROJECTS / DIRECTORY -->
     <section class="projects-section" id="projects">
         <div class="projects-pin-wrapper">
-            <div class="projects-header">
-                <h2>Projects / Directory</h2>
-                <p class="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
+            <div id="projects-header-root">
+                <div class="projects-header">
+                    <h2>Projects / Directory</h2>
+                    <p class="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
+                </div>
             </div>
             <div class="projects-track" id="projectsTrack">
                 <div class="project-card" id="project-alpha">
@@ -318,7 +323,7 @@
                     </div>
                 </div>
             </div>
-            <div class="projects-progress">
+            <div class="projects-progress" data-animated-content data-animated-distance="15" data-animated-blur="4">
                 <div class="projects-progress-bar">
                     <div class="projects-progress-fill" id="projectsProgressFill"></div>
                 </div>
@@ -329,7 +334,7 @@
 
     <!-- FOOTER / CONTACT SECTION -->
     <footer class="contact-footer" id="contacts">
-        <div class="status-badge">
+        <div class="status-badge" data-animated-content data-animated-distance="25" data-animated-blur="5">
             <img src="images/profile.png" alt="Saksham" class="badge-avatar">
             <span class="badge-name">Saksham Kumar Jaiswal.</span>
             <div class="badge-dots">
@@ -340,8 +345,8 @@
             <br>Let's build!
         </h2>
         <div class="glowing-dot"></div>
-        <div class="footer-divider"></div>
-        <div class="footer-content">
+        <div class="footer-divider" data-animated-content data-animated-distance="15" data-animated-blur="3"></div>
+        <div class="footer-content" data-animated-content data-animated-distance="35" data-animated-blur="8" data-animated-stagger="0.08">
             <div>
                 <h4 class="footer-col-title">Menu</h4>
                 <ul class="footer-nav-list">
@@ -368,13 +373,13 @@
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="footer-bottom" data-animated-content data-animated-distance="20" data-animated-blur="4">
             <div>©2026 Saksham Kumar Jaiswal — All rights reserved</div>
             <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
                 Back to top ↑
             </button>
         </div>
-        <div class="footer-big-signature" aria-hidden="true">
+        <div class="footer-big-signature" aria-hidden="true" data-animated-content data-animated-distance="35" data-animated-blur="10" data-animated-scale="0.92">
             <p class="signature-poster">SAKSHAM JAISWAL</p>
         </div>
     </footer>
