@@ -44,7 +44,7 @@
     pointer-events: none;
 }
 
-/* In light mode: canvas displays Engineering Intelligence in #2B1A11 */
+/* In light mode: canvas displays stardust & 3D helix particles in #2B1A11 */
 [data-theme="light"] #bg-canvas {
     transform: translate3d(0, 0, 0) scale(1);
     opacity: 1;

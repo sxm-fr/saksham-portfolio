@@ -21,6 +21,10 @@ const devReactTransform = () => ({
 
 export default defineConfig({
   plugins: [react(), devReactTransform()],
+  server: {
+    port: 5173,
+    host: true
+  },
   resolve: {
     alias: {
       '@': '/React'

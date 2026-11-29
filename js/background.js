@@ -8,7 +8,6 @@
 
         const N = 4000;
         const stardustParticles = [];
-        let target1Points = [];
         let target2Points = [];
 
         function getPointsFromText(text, fontSize, isMobile) {
@@ -28,20 +27,11 @@
 
             if (isMobile) {
                 ctx2d.font = `600 ${fontSize * 0.9}px "Plus Jakarta Sans", sans-serif`;
-                if (text === 'Engineering Intelligence') {
-                    ctx2d.fillText('Engineering', w / 2, h / 2 - fontSize * 0.55);
-                    ctx2d.fillText('Intelligence', w / 2, h / 2 + fontSize * 0.55);
-                } else {
-                    ctx2d.fillText("Let's", w / 2, h / 2 - fontSize * 0.65);
-                    ctx2d.fillText("Build!", w / 2, h / 2 + fontSize * 0.65);
-                }
+                ctx2d.fillText("Let's", w / 2, h / 2 - fontSize * 0.65);
+                ctx2d.fillText("Build!", w / 2, h / 2 + fontSize * 0.65);
             } else {
                 ctx2d.font = `600 ${fontSize * 1.05}px "Plus Jakarta Sans", sans-serif`;
-                if (text === 'Engineering Intelligence') {
-                    ctx2d.fillText('Engineering Intelligence', w / 2, h / 2);
-                } else {
-                    ctx2d.fillText("Let's Build!", w / 2, h / 2);
-                }
+                ctx2d.fillText("Let's Build!", w / 2, h / 2);
             }
 
             const imgData = ctx2d.getImageData(0, 0, w, h);
@@ -72,7 +62,6 @@
 
         function precalculateTargets() {
             const isMobile = window.innerWidth < 768;
-            target1Points = getPointsFromText('Engineering Intelligence', isMobile ? 125 : 150, isMobile);
             target2Points = getPointsFromText("Let's Build!", isMobile ? 125 : 155, isMobile);
         }
 
@@ -81,12 +70,9 @@
             const textBudget = 850;
 
             for (let i = 0; i < N; i++) {
-                const t1Index = Math.floor((i / N) * target1Points.length);
-                const t1Point = target1Points[t1Index % target1Points.length] || {x: 0.5, y: 0.5};
-                
                 const t1Offset = {
-                    x: t1Point.x + (Math.random() - 0.5) * 0.007,
-                    y: t1Point.y + (Math.random() - 0.5) * 0.007
+                    x: Math.random(),
+                    y: Math.random()
                 };
 
                 let t2Point = null;
@@ -119,14 +105,6 @@
             for (let i = 0; i < N; i++) {
                 const p = stardustParticles[i];
                 if (!p) continue;
-
-                const t1Index = Math.floor((i / N) * target1Points.length);
-                const t1Point = target1Points[t1Index % target1Points.length] || {x: 0.5, y: 0.5};
-                
-                p.t1 = {
-                    x: t1Point.x + (Math.random() - 0.5) * 0.007,
-                    y: t1Point.y + (Math.random() - 0.5) * 0.007
-                };
 
                 if (i < textBudget && target2Points.length > 0) {
                     const t2Index = Math.floor((i / textBudget) * target2Points.length);
@@ -206,10 +184,15 @@
             ctx.clearRect(0, 0, width, height);
 
             const progress = scrollAnim.progress;
-            const trigger = document.getElementById('hero-text-trigger');
-            const footerTitle = document.querySelector('.footer-hero-title');
+            const heroFade = smoothstep(0.04, 0.16, progress);
 
-            const rect1 = trigger ? trigger.getBoundingClientRect() : { left: width*0.1, top: height*0.35, width: width*0.8, height: height*0.25 };
+            // In the hero section, keep canvas clean with zero particle rendering
+            if (heroFade <= 0.001) {
+                requestAnimationFrame(animateBackground);
+                return;
+            }
+
+            const footerTitle = document.querySelector('.footer-hero-title');
             const rect2 = footerTitle ? footerTitle.getBoundingClientRect() : { left: width*0.1, top: height*0.35, width: width*0.8, height: height*0.25 };
             const bottomCenter = { x: rect2.left + rect2.width / 2, y: rect2.top + rect2.height / 2 };
 
@@ -239,8 +222,8 @@
 
                 if (i >= 1200 && excessAlpha <= 0.001) continue;
 
-                const t1X = rect1.left + p.t1.x * rect1.width;
-                const t1Y = rect1.top + p.t1.y * rect1.height;
+                const t1X = p.t1.x * width;
+                const t1Y = p.t1.y * height;
 
                 let t2X, t2Y;
                 if (p.isLeftover) {
@@ -283,14 +266,14 @@
 
                 let currentParticleAlpha = (i >= 1200) ? p.currentAlpha * excessAlpha : p.currentAlpha;
                 const scatterAlphaDim = 1.0 - scatterWeight * 0.25;
-                const renderAlpha = currentParticleAlpha * depthAlpha * scatterAlphaDim;
+                const renderAlpha = currentParticleAlpha * depthAlpha * scatterAlphaDim * heroFade;
 
                 const drawX = baseX + finalOffsetX * scatterBoost;
                 const drawY = baseY + finalOffsetY * scatterBoost;
 
                 if (p.isLeftover && i === 1199) {
                     ctx.fillStyle = isLight ? '#2B1A11' : '#ffffff';
-                    ctx.globalAlpha = 1.0;
+                    ctx.globalAlpha = heroFade;
                     ctx.beginPath();
                     ctx.arc(drawX, drawY, 4.5, 0, Math.PI * 2);
                     ctx.fill();

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import GridScan from './components/GridScan';
 import MovingBeamGrid from './components/MovingBeamGrid';
 import ShinyText from './components/ShinyText';
+import TextPressure from './components/TextPressure';
+import TechText from './components/TechText';
 
-export function ThemedGridScan() {
+export function ThemedHeroTitle() {
   const [isLight, setIsLight] = useState(() => {
     return typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light';
   });
@@ -20,59 +21,40 @@ export function ThemedGridScan() {
   }, []);
 
   return isLight ? (
-    <GridScan
-      key="gridscan-light"
-      linesColor="#D6BB9A"
-      scanColor="#72422A"
-      cells={9}
-      lineThickness={1}
-      lineStyle="solid"
-      depth={2.8}
-      depthFade={0.7}
-      parallax={0.8}
-      points={true}
-      reflection={0.25}
-      shading={0.6}
-      scanDirection="forward"
-      scanDuration={2.6}
-      scanDelay={1.4}
-      scanWidth={1.2}
-      trail={0.6}
-      glow={0.5}
-      autoScan={true}
-      interactive={true}
-      clickEffect="ping"
-      lightMode={true}
-      enableWebcam={false}
-    />
+    <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <TextPressure
+        text="Engineering Intelligence"
+        flex={false}
+        width={true}
+        weight={true}
+        italic={true}
+        alpha={false}
+        stroke={false}
+        scale={false}
+        textColor="#000000"
+        pressureColor="#72422A"
+        minFontSize={24}
+        className="hero-text-pressure"
+      />
+    </div>
   ) : (
-    <GridScan
-      key="gridscan-dark"
-      linesColor="rgba(182, 115, 236, 0.28)"
-      scanColor="#B673EC"
-      cells={9}
-      lineThickness={1}
-      lineStyle="solid"
-      depth={3}
-      depthFade={0.65}
-      parallax={0.8}
-      points={true}
-      reflection={0.35}
-      shading={0.7}
-      scanDirection="forward"
-      scanDuration={2.4}
-      scanDelay={1.6}
-      scanWidth={1.2}
-      trail={0.6}
-      glow={0.8}
-      autoScan={true}
-      interactive={true}
-      clickEffect="ping"
-      lightMode={false}
-      enableWebcam={false}
-    />
+    <div style={{ position: 'relative', width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <TechText
+        text="Engineering Intelligence"
+        fontFamily="'Plus Jakarta Sans', sans-serif"
+        color="#ffffff"
+        accentColor="#B673EC"
+        fontWeight={700}
+        fontSize={95}
+        align="center"
+        letterSpacing={-0.03}
+        className="hero-tech-text"
+      />
+    </div>
   );
 }
+
+export const ThemedTextPressure = ThemedHeroTitle;
 
 export default function App() {
   return (
@@ -87,12 +69,12 @@ export default function App() {
   );
 }
 
-// Mount Themed GridScan background (both Dark & Light modes) into #gridscan-root
-const gridScanContainer = document.getElementById('gridscan-root');
-if (gridScanContainer) {
-  createRoot(gridScanContainer).render(
+// Mount Themed TextPressure for "Engineering Intelligence" into #hero-title-root
+const heroTitleContainer = document.getElementById('hero-title-root');
+if (heroTitleContainer) {
+  createRoot(heroTitleContainer).render(
     <React.StrictMode>
-      <ThemedGridScan />
+      <ThemedTextPressure />
     </React.StrictMode>
   );
 }
