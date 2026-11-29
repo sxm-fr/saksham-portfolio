@@ -337,8 +337,8 @@ export const triggerPageAnimatedPulse = (target) => {
     if (inView || target) {
       gsap.fromTo(
         el,
-        { opacity: 0.5, y: -8, scale: 0.98, filter: 'blur(4px)' },
-        { opacity: 1, y: 0, scale: 1, filter: 'blur(0px)', duration: 0.45, ease: 'power2.out', clearProps: 'filter,transform' }
+        { opacity: 0.72, y: -6, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: 'power2.out', clearProps: 'transform' }
       );
     }
   });

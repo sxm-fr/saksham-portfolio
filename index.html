@@ -154,7 +154,7 @@
     </header>
 
     <!-- Infinite Scrolling Text Ticker (River Flow) -->
-    <div class="glass-bar">
+    <div class="glass-bar" data-animated-content data-animated-distance="20" data-animated-blur="0" data-animated-delay="0.2">
         <div class="ticker-track">
             <div class="ticker-content">
                 <span>AI Learning</span><span class="star">✦</span>
@@ -179,7 +179,22 @@
     <section class="intro-section" id="about">
         <div class="intro-container" data-animated-content data-animated-distance="45" data-animated-blur="8" data-animated-scale="0.97">
             <div class="intro-left" id="scrollRevealLeft">
-                <h1 class="intro-title">INTRO</h1>
+                <div class="intro-header-block">
+                    <div class="intro-dot-matrix-bg" aria-hidden="true"></div>
+                    <div class="intro-tag">
+                        <span class="intro-tag-dot"></span>
+                        <span class="intro-tag-text">ABOUT / 01</span>
+                    </div>
+                    <div class="intro-title-wrapper">
+                        <h1 class="intro-title">INTRO</h1>
+                        <div class="intro-dots-pattern" aria-hidden="true">
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+                            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
                 <div class="filter-menu">
                     <button class="filter-btn active" data-role="anyone">
                         <span class="dash">—</span> For anyone
@@ -205,6 +220,31 @@
                 <p class="intro-text" id="introBio">
                     I'm Saksham— a Data Science Enthusiast who blends creativity, technology, and a little vibe-coding into experiences that feel genuinely human.
                 </p>
+            </div>
+        </div>
+
+        <!-- How I Work Section Box -->
+        <div class="how-i-work-box" data-animated-content data-animated-distance="35" data-animated-blur="0">
+            <div class="how-i-work-header">
+                <span class="how-i-work-tag">HOW I WORK</span>
+            </div>
+            <div class="how-i-work-grid">
+                <div class="how-i-work-card">
+                    <h3 class="how-i-work-title">Plan for the bad day</h3>
+                    <p class="how-i-work-desc">Retries happen and models return junk. Approval steps, schema checks and idempotency keys mean a retry never pays the same invoice twice.</p>
+                </div>
+                <div class="how-i-work-card">
+                    <h3 class="how-i-work-title">Log everything</h3>
+                    <p class="how-i-work-desc">Every run writes structured logs and records what it cost. When something breaks, I want to know why in minutes, not hours.</p>
+                </div>
+                <div class="how-i-work-card">
+                    <h3 class="how-i-work-title">Test the weird cases</h3>
+                    <p class="how-i-work-desc">Happy paths are easy. I write tests for retries, broken model output and runs that stop halfway, because that's where the real problems hide.</p>
+                </div>
+                <div class="how-i-work-card">
+                    <h3 class="how-i-work-title">Watch the bill</h3>
+                    <p class="how-i-work-desc">Tokens cost real money. I choose models and tool calls with the budget in mind and track cost per run like any other number.</p>
+                </div>
             </div>
         </div>
     </section>

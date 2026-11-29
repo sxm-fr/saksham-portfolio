@@ -37,6 +37,54 @@
             opacity: 1;
             transform: translateX(0);
         }
+        /* === DOTTED DESIGN NEAR INTRO === */
+        .intro-header-block {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+        }
+        .intro-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #9d9db3;
+            width: fit-content;
+            user-select: none;
+        }
+        .intro-tag-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #ff4d5a;
+            box-shadow: 0 0 10px rgba(255, 77, 90, 0.8), 0 0 4px #ff4d5a;
+            animation: introDotPulse 2.4s ease-in-out infinite;
+        }
+        @keyframes introDotPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.85;
+                box-shadow: 0 0 8px rgba(255, 77, 90, 0.7);
+            }
+            50% {
+                transform: scale(1.3);
+                opacity: 1;
+                box-shadow: 0 0 14px rgba(255, 77, 90, 1), 0 0 6px #ff4d5a;
+            }
+        }
+        .intro-title-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 1.5rem;
+            width: fit-content;
+        }
         .intro-title {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: clamp(3rem, 7vw, 5.5rem);
@@ -45,7 +93,53 @@
             letter-spacing: -0.02em;
             text-transform: uppercase;
             line-height: 0.9;
-            margin-bottom: 2rem;
+            margin-bottom: 0;
+        }
+        .intro-dots-pattern {
+            display: grid;
+            grid-template-columns: repeat(4, 6px);
+            grid-template-rows: repeat(4, 6px);
+            gap: 7px;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.85;
+            user-select: none;
+            padding: 4px;
+        }
+        .intro-dots-pattern .dot {
+            width: 3.5px;
+            height: 3.5px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.22);
+            transition: all 0.3s ease;
+        }
+        .intro-dots-pattern .dot.active {
+            background-color: #B673EC;
+            box-shadow: 0 0 8px rgba(182, 115, 236, 0.85);
+            animation: introAccentDot 3.2s ease-in-out infinite alternate;
+        }
+        @keyframes introAccentDot {
+            0% {
+                opacity: 0.6;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.25);
+            }
+        }
+        .intro-dot-matrix-bg {
+            position: absolute;
+            top: -24px;
+            left: -20px;
+            width: 150px;
+            height: 90px;
+            background-image: radial-gradient(circle, rgba(182, 115, 236, 0.22) 1.2px, transparent 1.2px);
+            background-size: 12px 12px;
+            pointer-events: none;
+            z-index: 0;
+            mask-image: radial-gradient(ellipse at top left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top left, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 80%);
         }
         .filter-menu {
             display: flex;
@@ -270,7 +364,197 @@
             filter: blur(0);
         }
 
+/* === HOW I WORK SECTION (INTRO) === */
+.how-i-work-box {
+    width: 100%;
+    max-width: 1400px;
+    margin: 5rem auto 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.how-i-work-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    padding-left: 0.25rem;
+}
+
+.how-i-work-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.how-i-work-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cyan);
+    box-shadow: 0 0 8px var(--cyan);
+}
+
+.how-i-work-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    background: rgba(13, 13, 20, 0.35);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.how-i-work-card {
+    padding: 2.25rem 2rem;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    position: relative;
+}
+
+.how-i-work-card:last-child {
+    border-right: none;
+}
+
+.how-i-work-card:hover {
+    background: rgba(255, 255, 255, 0.035);
+}
+
+.how-i-work-title {
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.85rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    transition: color 0.25s ease;
+}
+
+.how-i-work-card:hover .how-i-work-title {
+    color: var(--cyan);
+}
+
+.how-i-work-desc {
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 400;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+    .how-i-work-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .how-i-work-card:nth-child(2) {
+        border-right: none;
+    }
+    .how-i-work-card:nth-child(1),
+    .how-i-work-card:nth-child(2) {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+}
+
+@media (max-width: 640px) {
+    .how-i-work-box {
+        margin-top: 3.5rem;
+    }
+    .how-i-work-grid {
+        grid-template-columns: 1fr;
+    }
+    .how-i-work-card {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 1.75rem 1.5rem;
+    }
+    .how-i-work-card:last-child {
+        border-bottom: none;
+    }
+}
+
+/* Light Mode Overrides */
+[data-theme="light"] .how-i-work-tag {
+    color: #72422A;
+}
+
+[data-theme="light"] .how-i-work-tag::before {
+    background-color: #4A2A1A;
+    box-shadow: 0 0 6px #72422A;
+}
+
+[data-theme="light"] .how-i-work-grid {
+    border-top: 1px solid rgba(166, 106, 69, 0.25);
+    border-bottom: 1px solid rgba(166, 106, 69, 0.25);
+    background: rgba(214, 187, 154, 0.22);
+}
+
+[data-theme="light"] .how-i-work-card {
+    border-right: 1px solid rgba(166, 106, 69, 0.18);
+}
+
+[data-theme="light"] .how-i-work-card:hover {
+    background: rgba(166, 106, 69, 0.08);
+}
+
+[data-theme="light"] .how-i-work-title {
+    color: #000000;
+}
+
+[data-theme="light"] .how-i-work-card:hover .how-i-work-title {
+    color: #72422A;
+}
+
+[data-theme="light"] .how-i-work-desc {
+    color: #4A2A1A;
+}
+
+@media (max-width: 1024px) {
+    [data-theme="light"] .how-i-work-card:nth-child(1),
+    [data-theme="light"] .how-i-work-card:nth-child(2) {
+        border-bottom: 1px solid rgba(166, 106, 69, 0.18);
+    }
+}
+
+@media (max-width: 640px) {
+    [data-theme="light"] .how-i-work-card {
+        border-bottom: 1px solid rgba(166, 106, 69, 0.18);
+    }
+}
+
 /* === LIGHT MODE OVERRIDES: ABOUT === */
+[data-theme="light"] .intro-tag {
+    color: #72422A;
+}
+[data-theme="light"] .intro-tag-dot {
+    background-color: #A66A45;
+    box-shadow: 0 0 8px rgba(166, 106, 69, 0.7);
+}
+[data-theme="light"] .intro-dots-pattern .dot {
+    background-color: rgba(114, 66, 42, 0.22);
+}
+[data-theme="light"] .intro-dots-pattern .dot.active {
+    background-color: #72422A;
+    box-shadow: 0 0 6px rgba(114, 66, 42, 0.6);
+}
+[data-theme="light"] .intro-dot-matrix-bg {
+    background-image: radial-gradient(circle, rgba(114, 66, 42, 0.22) 1.2px, transparent 1.2px);
+}
 [data-theme="light"] .intro-title {
     color: #000000;
 }
