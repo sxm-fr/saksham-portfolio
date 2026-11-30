@@ -63,7 +63,7 @@ function initScrollSpy() {
     if (!navLinks.length) return;
 
     // Sections order as they appear on the page
-    const sectionIds = ['home', 'about', 'ideas', 'projects', 'contacts'];
+    const sectionIds = ['home', 'about', 'ideas', 'experience', 'projects', 'contacts'];
 
     function updateActiveSection() {
         const navLinks = document.querySelectorAll('.nav-links a');

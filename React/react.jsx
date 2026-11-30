@@ -127,7 +127,7 @@ export function ProjectsHeader() {
       className="projects-header"
     >
       <h2>Projects / Directory</h2>
-      <p class="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
+      <p className="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
     </AnimatedContent>
   );
 }

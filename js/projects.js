@@ -43,4 +43,11 @@
                     }
                 );
             });
+
+            // Prevent placeholder project links from jumping scroll position
+            track.querySelectorAll('.project-card-link').forEach(link => {
+                if (link.getAttribute('href') === '#') {
+                    link.addEventListener('click', (e) => e.preventDefault());
+                }
+            });
         })();
