@@ -45,6 +45,20 @@
             flex-shrink: 0;
             will-change: transform;
         }
+        .projects-track:empty {
+            display: none;
+        }
+        .projects-track:empty + .projects-progress {
+            display: none;
+        }
+        .projects-pin-wrapper:has(.projects-track:empty) {
+            height: auto;
+            min-height: 45vh;
+            padding: 100px 0;
+        }
+        .projects-pin-wrapper:has(.projects-track:empty) .projects-header {
+            margin-bottom: 0;
+        }
         .project-card {
             --glass-opacity: 0.08;     
             --glass-blur: 24px;         
