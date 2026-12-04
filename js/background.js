@@ -8,87 +8,21 @@
 
         const N = 4000;
         const stardustParticles = [];
-        let target2Points = [];
-
-        function getPointsFromText(text, fontSize, isMobile) {
-            const canvas2d = document.createElement('canvas');
-            const ctx2d = canvas2d.getContext('2d', { willReadFrequently: true });
-            
-            const w = isMobile ? 1200 : 3000;
-            const h = 400;
-            canvas2d.width = w;
-            canvas2d.height = h;
-
-            ctx2d.clearRect(0, 0, w, h);
-            ctx2d.fillStyle = '#ffffff';
-            ctx2d.textAlign = 'center';
-            ctx2d.textBaseline = 'middle';
-            ctx2d.letterSpacing = isMobile ? '8px' : '12px';
-
-            if (isMobile) {
-                ctx2d.font = `600 ${fontSize * 0.9}px "Plus Jakarta Sans", sans-serif`;
-                ctx2d.fillText("Let's", w / 2, h / 2 - fontSize * 0.65);
-                ctx2d.fillText("Build!", w / 2, h / 2 + fontSize * 0.65);
-            } else {
-                ctx2d.font = `600 ${fontSize * 1.05}px "Plus Jakarta Sans", sans-serif`;
-                ctx2d.fillText("Let's Build!", w / 2, h / 2);
-            }
-
-            const imgData = ctx2d.getImageData(0, 0, w, h);
-            const data = imgData.data;
-            const points = [];
-            const step = isMobile ? 4 : 5;
-
-            for (let y = 0; y < h; y += step) {
-                for (let x = 0; x < w; x += step) {
-                    const idx = (y * w + x) * 4;
-                    if (data[idx + 3] > 128) {
-                        points.push({ x: x / w, y: y / h });
-                    }
-                }
-            }
-
-            if (points.length === 0) {
-                points.push({ x: 0.5, y: 0.5 });
-            }
-
-            return points;
-        }
 
         function getRandomColor() {
             const colors = ['#B673EC', '#ffffff', '#D9A6FF', '#E6C2FF', '#FFFFFF'];
             return colors[Math.floor(Math.random() * colors.length)];
         }
 
-        function precalculateTargets() {
-            const isMobile = window.innerWidth < 768;
-            target2Points = getPointsFromText("Let's Build!", isMobile ? 125 : 155, isMobile);
-        }
-
         function initParticles() {
             stardustParticles.length = 0;
-            const textBudget = 850;
 
             for (let i = 0; i < N; i++) {
-                const t1Offset = {
-                    x: Math.random(),
-                    y: Math.random()
-                };
-
-                let t2Point = null;
-                let isLeftover = false;
-
-                if (i < textBudget && target2Points.length > 0) {
-                    const t2Index = Math.floor((i / textBudget) * target2Points.length);
-                    t2Point = target2Points[t2Index % target2Points.length];
-                    isLeftover = false;
-                } else {
-                    t2Point = null;
-                    isLeftover = true;
-                }
-
                 stardustParticles.push({
-                    t1: t1Offset, t2: t2Point, isLeftover: isLeftover,
+                    t1: {
+                        x: Math.random(),
+                        y: Math.random()
+                    },
                     size: Math.random() * 1.0 + 0.5, 
                     baseAlpha: Math.random() * 0.6 + 0.4, 
                     targetAlpha: 0, currentAlpha: 0, 
@@ -98,26 +32,6 @@
             }
         }
 
-        function updateParticleTargets() {
-            precalculateTargets();
-            const textBudget = 850;
-
-            for (let i = 0; i < N; i++) {
-                const p = stardustParticles[i];
-                if (!p) continue;
-
-                if (i < textBudget && target2Points.length > 0) {
-                    const t2Index = Math.floor((i / textBudget) * target2Points.length);
-                    p.t2 = target2Points[t2Index % target2Points.length];
-                    p.isLeftover = false;
-                } else {
-                    p.t2 = null;
-                    p.isLeftover = true;
-                }
-            }
-        }
-
-        precalculateTargets();
         initParticles();
 
         function lerp(start, end, amt) {
@@ -173,7 +87,6 @@
             canvas.height = height * dpr;
 
             ctx.scale(dpr, dpr);
-            updateParticleTargets();
         }
 
         window.addEventListener('resize', debounce(resize, 250));
@@ -225,21 +138,14 @@
                 const t1X = p.t1.x * width;
                 const t1Y = p.t1.y * height;
 
-                let t2X, t2Y;
-                if (p.isLeftover) {
-                    const angle = (time * 0.35) + (p.seed * Math.PI * 2);
-                    const ringNoise = (p.seedX - 0.5) * 6;
-                    const orbitRadiusX = 360 + ringNoise;
-                    const orbitRadiusY = 90 + ringNoise;
+                const angle = (time * 0.35) + (p.seed * Math.PI * 2);
+                const ringNoise = (p.seedX - 0.5) * 8;
+                const orbitRadiusX = Math.max(Math.min(width * 0.42, 460), rect2.width * 0.58) + ringNoise;
+                const orbitRadiusY = Math.max(95, rect2.height * 0.72) + ringNoise;
 
-                    t2X = bottomCenter.x + Math.cos(angle) * orbitRadiusX;
-                    t2Y = bottomCenter.y + Math.sin(angle) * orbitRadiusY + (Math.cos(angle) * 20);
-                    p.targetAlpha = lerp(p.baseAlpha, 0.5, progress);
-                } else {
-                    t2X = rect2.left + p.t2.x * rect2.width;
-                    t2Y = rect2.top + p.t2.y * rect2.height;
-                    p.targetAlpha = p.baseAlpha;
-                }
+                const t2X = bottomCenter.x + Math.cos(angle) * orbitRadiusX;
+                const t2Y = bottomCenter.y + Math.sin(angle) * orbitRadiusY + (Math.cos(angle) * 16);
+                p.targetAlpha = lerp(p.baseAlpha, 0.35, progress);
 
                 const baseX = lerp(t1X, t2X, progress);
                 const baseY = lerp(t1Y, t2Y, progress);
@@ -271,7 +177,7 @@
                 const drawX = baseX + finalOffsetX * scatterBoost;
                 const drawY = baseY + finalOffsetY * scatterBoost;
 
-                if (p.isLeftover && i === 1199) {
+                if (i === 1199) {
                     ctx.fillStyle = isLight ? '#2B1A11' : '#ffffff';
                     ctx.globalAlpha = heroFade;
                     ctx.beginPath();
