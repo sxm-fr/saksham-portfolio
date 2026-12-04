@@ -11,6 +11,19 @@
             background: transparent;
             overflow: hidden;
         }
+        .hero-dot-matrix-bg {
+            position: absolute;
+            top: 12px;
+            left: 16px;
+            width: 220px;
+            height: 140px;
+            background-image: radial-gradient(circle, rgba(182, 115, 236, 0.26) 1.3px, transparent 1.3px);
+            background-size: 12px 12px;
+            pointer-events: none;
+            z-index: 1;
+            mask-image: radial-gradient(ellipse at top left, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 80%);
+            -webkit-mask-image: radial-gradient(ellipse at top left, rgba(0, 0, 0, 1) 30%, rgba(0, 0, 0, 0) 80%);
+        }
         .hero-text-container {
             display: flex;
             flex-direction: column;
@@ -52,6 +65,12 @@
             color: #000000;
         }
         @media (max-width: 768px) {
+            .hero-dot-matrix-bg {
+                top: 8px;
+                left: 10px;
+                width: 150px;
+                height: 95px;
+            }
             .hero-text-container {
                 transform: translateY(-5vh);
                 padding: 0 16px;
@@ -277,6 +296,9 @@
         }
 
 /* === LIGHT MODE OVERRIDES: HERO === */
+[data-theme="light"] .hero-dot-matrix-bg {
+    background-image: radial-gradient(circle, rgba(114, 66, 42, 0.24) 1.3px, transparent 1.3px);
+}
 [data-theme="light"] .hero-title,
 [data-theme="light"] .blur-focus-text {
     color: #000000;

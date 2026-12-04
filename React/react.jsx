@@ -126,8 +126,19 @@ export function ProjectsHeader() {
       threshold={0.1}
       className="projects-header"
     >
-      <h2>Projects / Directory</h2>
-      <p className="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
+      <div className="projects-header-block">
+        <div className="intro-dot-matrix-bg" aria-hidden="true"></div>
+        <div className="intro-title-wrapper">
+          <h2>Projects</h2>
+          <div className="intro-dots-pattern" aria-hidden="true">
+            <span className="dot"></span><span className="dot"></span><span className="dot"></span><span className="dot"></span>
+            <span className="dot"></span><span className="dot active"></span><span className="dot"></span><span className="dot"></span>
+            <span className="dot"></span><span className="dot"></span><span className="dot active"></span><span className="dot"></span>
+            <span className="dot"></span><span className="dot"></span><span className="dot"></span><span className="dot"></span>
+          </div>
+        </div>
+        <p className="projects-subtitle">A curated selection of engineering experiments and creative builds.</p>
+      </div>
     </AnimatedContent>
   );
 }
