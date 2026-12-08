@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
-import MovingBeamGrid from './components/MovingBeamGrid';
 import TextPressure from './components/TextPressure';
 import TechText from './components/TechText';
 import BlurText from './components/BlurText';
@@ -272,16 +271,6 @@ if (projectsHeaderContainer) {
   createRoot(projectsHeaderContainer).render(
     <React.StrictMode>
       <ProjectsHeader />
-    </React.StrictMode>
-  );
-}
-
-// Mount Moving Beam Grid background into #beam-grid-root
-const beamGridContainer = document.getElementById('beam-grid-root');
-if (beamGridContainer) {
-  createRoot(beamGridContainer).render(
-    <React.StrictMode>
-      <MovingBeamGrid />
     </React.StrictMode>
   );
 }
