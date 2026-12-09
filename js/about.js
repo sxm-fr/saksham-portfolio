@@ -16,9 +16,10 @@
             element.innerHTML = wordsArr.map((word, index) => {
                 return `<span class="fly-word" style="--word-index: ${index}">${word}</span>`;
             }).join('');
+            element.dataset.splitDone = 'true';
         }
 
-        if (bioText) {
+        if (bioText && bioText.dataset.splitDone !== 'true') {
             splitTextIntoSpans(bioText, bioText.textContent);
         }
 

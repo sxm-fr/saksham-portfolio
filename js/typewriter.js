@@ -31,8 +31,14 @@
             }
         }
 
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => setTimeout(typeRoles, 300));
-        } else {
+        function startTypewriter() {
+            if (!rolesTarget || rolesTarget.dataset.typewriterInit === 'true') return;
+            rolesTarget.dataset.typewriterInit = 'true';
             setTimeout(typeRoles, 300);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', startTypewriter, { once: true });
+        } else {
+            startTypewriter();
         }

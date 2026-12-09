@@ -375,11 +375,11 @@ const BlurText = ({
       <p
         ref={ref}
         className={className}
+        aria-label={text}
         style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', color, cursor: trigger === 'click' ? 'pointer' : undefined, ...style }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
-        <span style={SR_ONLY}>{text}</span>
         {groups.map((indices, w) => (
           <span
             key={`word-${w}`}

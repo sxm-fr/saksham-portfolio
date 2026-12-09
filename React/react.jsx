@@ -249,22 +249,39 @@ export function ThemedShuffleNavText({ text, delay = 0 }) {
   );
 }
 
-// Mount Themed TextPressure / TechText for "Engineering Intelligence" into #hero-title-root
-const heroTitleContainer = document.getElementById('hero-title-root');
-if (heroTitleContainer) {
-  createRoot(heroTitleContainer).render(
-    <React.StrictMode>
-      <ThemedHeroTitle />
-    </React.StrictMode>
-  );
+const mountedRoots = new WeakMap();
+
+function mountIdempotent(container, element) {
+  if (!container) return;
+  if (mountedRoots.has(container)) {
+    mountedRoots.get(container).render(element);
+    return;
+  }
+  if (container.dataset.reactMounted === 'true') return;
+  container.dataset.reactMounted = 'true';
+  container.replaceChildren();
+  const root = createRoot(container);
+  mountedRoots.set(container, root);
+  root.render(element);
 }
+
+// Mount Themed TextPressure / TechText for "Engineering Intelligence" into #hero-title-root
+mountIdempotent(
+  document.getElementById('hero-title-root'),
+  <React.StrictMode>
+    <ThemedHeroTitle />
+  </React.StrictMode>
+);
 
 // Mount Themed Hero Quote into #hero-quote-root
 const heroQuoteContainer = document.getElementById('hero-quote-root');
 if (heroQuoteContainer) {
-  const quoteText = heroQuoteContainer.textContent?.trim();
+  const quoteText =
+    heroQuoteContainer.getAttribute('data-quote')?.trim() ||
+    heroQuoteContainer.textContent?.trim();
   if (quoteText) {
-    createRoot(heroQuoteContainer).render(
+    mountIdempotent(
+      heroQuoteContainer,
       <React.StrictMode>
         <ThemedHeroQuote text={quoteText} />
       </React.StrictMode>
@@ -273,30 +290,27 @@ if (heroQuoteContainer) {
 }
 
 // Mount Projects Header into #projects-header-root
-const projectsHeaderContainer = document.getElementById('projects-header-root');
-if (projectsHeaderContainer) {
-  createRoot(projectsHeaderContainer).render(
-    <React.StrictMode>
-      <ProjectsHeader />
-    </React.StrictMode>
-  );
-}
+mountIdempotent(
+  document.getElementById('projects-header-root'),
+  <React.StrictMode>
+    <ProjectsHeader />
+  </React.StrictMode>
+);
 
 // Mount Themed TextType for "Saksham" into #nav-name-root
-const navNameContainer = document.getElementById('nav-name-root');
-if (navNameContainer) {
-  createRoot(navNameContainer).render(
-    <React.StrictMode>
-      <NavNameTextType />
-    </React.StrictMode>
-  );
-}
+mountIdempotent(
+  document.getElementById('nav-name-root'),
+  <React.StrictMode>
+    <NavNameTextType />
+  </React.StrictMode>
+);
 
 // Mount Themed Shuffle for status bar texts into all .nav-shuffle-text elements
 document.querySelectorAll('.nav-shuffle-text').forEach((el, index) => {
   const text = el.getAttribute('data-text') || el.textContent.trim();
   if (text) {
-    createRoot(el).render(
+    mountIdempotent(
+      el,
       <React.StrictMode>
         <ThemedShuffleNavText
           text={text}

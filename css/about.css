@@ -202,16 +202,16 @@
             color: #969596;
         }
         .intro-right-card {
-            background: #0d0d14;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 24px;
+            background: transparent;
+            border: none;
+            border-radius: 0;
             padding: 3.5rem;
             min-height: 380px;
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: none;
             width: 100%;
             opacity: 0;
             transform: translateX(150px);
@@ -425,19 +425,21 @@
 .how-i-work-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 1.5rem;
+    border: none;
     position: relative;
-    background: rgba(13, 13, 20, 0.35);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 16px;
-    overflow: hidden;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-radius: 0;
+    overflow: visible;
 }
 
 .how-i-work-card {
-    padding: 2.25rem 2rem;
-    border-right: 1px solid rgba(255, 255, 255, 0.08);
-    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+    padding: 1.5rem 1rem;
+    border: none;
+    background: transparent;
+    transition: transform 0.3s ease;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -449,7 +451,7 @@
 }
 
 .how-i-work-card:hover {
-    background: rgba(255, 255, 255, 0.035);
+    background: transparent;
 }
 
 .how-i-work-title {
@@ -480,13 +482,6 @@
     .how-i-work-grid {
         grid-template-columns: repeat(2, 1fr);
     }
-    .how-i-work-card:nth-child(2) {
-        border-right: none;
-    }
-    .how-i-work-card:nth-child(1),
-    .how-i-work-card:nth-child(2) {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
 }
 
 @media (max-width: 640px) {
@@ -497,12 +492,7 @@
         grid-template-columns: 1fr;
     }
     .how-i-work-card {
-        border-right: none;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-        padding: 1.75rem 1.5rem;
-    }
-    .how-i-work-card:last-child {
-        border-bottom: none;
+        padding: 1.25rem 0;
     }
 }
 
@@ -517,16 +507,16 @@
 }
 
 [data-theme="light"] .how-i-work-grid {
-    border: 1px solid rgba(166, 106, 69, 0.25);
-    background: rgba(214, 187, 154, 0.22);
+    border: none;
+    background: transparent;
 }
 
 [data-theme="light"] .how-i-work-card {
-    border-right: 1px solid rgba(166, 106, 69, 0.18);
+    border: none;
 }
 
 [data-theme="light"] .how-i-work-card:hover {
-    background: rgba(166, 106, 69, 0.08);
+    background: transparent;
 }
 
 [data-theme="light"] .how-i-work-title {
@@ -593,8 +583,8 @@
     box-shadow: none;
 }
 [data-theme="light"] .intro-right-card {
-    background: rgba(214, 187, 154, 0.35);
-    border: 1px solid rgba(166, 106, 69, 0.35);
+    background: transparent;
+    border: none;
 }
 [data-theme="light"] .intro-text {
     color: #000000;
