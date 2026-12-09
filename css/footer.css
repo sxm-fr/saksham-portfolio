@@ -69,7 +69,7 @@
             width: 100%;
             max-width: 1400px;
             display: grid;
-            grid-template-columns: 1fr 1fr 2fr;
+            grid-template-columns: 1fr 2fr;
             gap: 40px;
             margin-bottom: 60px;
         }
@@ -202,21 +202,12 @@
             font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
             transition: color 0.3s ease;
         }
-        @media (max-width: 850px) {
-            .footer-content {
-                grid-template-columns: 1fr 1fr;
-            }
-            .footer-content > div:last-child {
-                grid-column: span 2;
-            }
-        }
-        @media (max-width: 550px) {
+        @media (max-width: 700px) {
             .footer-content {
                 grid-template-columns: 1fr;
             }
-            .footer-content > div:last-child {
-                grid-column: span 1;
-            }
+        }
+        @media (max-width: 550px) {
             .footer-bottom {
                 flex-direction: column-reverse;
                 gap: 16px;
