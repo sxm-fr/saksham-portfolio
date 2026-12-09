@@ -4,8 +4,8 @@
     top: 15px;
     left: 50%;
     transform: translateX(-50%);
-    width: min(92%, 820px);
-    max-width: 820px;
+    width: min(calc(100% - 250px), 800px);
+    max-width: 800px;
     background: var(--notch-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -14,7 +14,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 20px;
     padding: 10px 22px;
     z-index: 1000;
     box-shadow: 0 10px 30px rgba(0, 229, 255, 0.15);
@@ -23,11 +23,11 @@
 
 .notch.scrolled {
     padding: 8px 22px;
-    background: transparent;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border-bottom-color: transparent;
-    box-shadow: none;
+    background: rgba(13, 13, 20, 0.78);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
 }
 
 [data-theme="light"] .notch {
@@ -389,7 +389,6 @@
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    text-transform: uppercase;
     color: #FFFFFF;
     transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
                 color 0.25s ease,
@@ -448,12 +447,36 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 850px) {
+@media (max-width: 1140px) {
+    .screen-left-controls {
+        left: 20px;
+    }
+    .screen-right-controls {
+        right: 20px;
+    }
+    .notch {
+        width: min(calc(100% - 220px), 760px);
+        gap: 14px;
+        padding: 9px 18px;
+    }
+    .notch.scrolled,
+    [data-theme="light"] .notch.scrolled {
+        padding: 8px 18px;
+    }
+    .nav-links {
+        gap: 13px;
+    }
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 960px) {
     .screen-left-controls {
         left: 18px;
         top: auto;
         bottom: 22px;
-        background: rgba(13, 13, 20, 0.75);
+        background: rgba(13, 13, 20, 0.78);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         padding: 6px 12px;
@@ -466,6 +489,13 @@
         right: 18px;
         top: auto;
         bottom: 22px;
+        background: rgba(13, 13, 20, 0.78);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     }
 
     .screen-resume-btn {
@@ -473,8 +503,9 @@
         font-size: 0.78rem;
     }
 
-    [data-theme="light"] .screen-left-controls {
-        background: rgba(214, 187, 154, 0.85);
+    [data-theme="light"] .screen-left-controls,
+    [data-theme="light"] .screen-right-controls {
+        background: rgba(214, 187, 154, 0.88);
         border: 1px solid rgba(74, 42, 26, 0.25);
         box-shadow: 0 8px 24px rgba(74, 42, 26, 0.15);
     }

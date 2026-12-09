@@ -58,7 +58,7 @@ export function ThemedHeroTitle() {
   );
 }
 
-export function ThemedHeroQuote() {
+export function ThemedHeroQuote({ text }) {
   const [isLight, setIsLight] = useState(() => {
     return typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'light';
   });
@@ -76,7 +76,7 @@ export function ThemedHeroQuote() {
   return (
     <BlurText
       key={isLight ? 'light' : 'dark'}
-      text='"Transforming complex algorithms into elegant logic, and raw data into powerful insights."'
+      text={text}
       delay={45}
       animateBy="words"
       direction="top"
@@ -127,6 +127,10 @@ export function ProjectsHeader() {
     >
       <div className="projects-header-block">
         <div className="intro-dot-matrix-bg" aria-hidden="true"></div>
+        <div className="intro-tag">
+          <span className="intro-tag-dot"></span>
+          <span className="intro-tag-text">PROJECTS / 04</span>
+        </div>
         <div className="intro-title-wrapper">
           <h2>Projects</h2>
           <div className="intro-dots-pattern" aria-hidden="true">
@@ -258,11 +262,14 @@ if (heroTitleContainer) {
 // Mount Themed Hero Quote into #hero-quote-root
 const heroQuoteContainer = document.getElementById('hero-quote-root');
 if (heroQuoteContainer) {
-  createRoot(heroQuoteContainer).render(
-    <React.StrictMode>
-      <ThemedHeroQuote />
-    </React.StrictMode>
-  );
+  const quoteText = heroQuoteContainer.textContent?.trim();
+  if (quoteText) {
+    createRoot(heroQuoteContainer).render(
+      <React.StrictMode>
+        <ThemedHeroQuote text={quoteText} />
+      </React.StrictMode>
+    );
+  }
 }
 
 // Mount Projects Header into #projects-header-root

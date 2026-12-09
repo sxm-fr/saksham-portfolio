@@ -67,10 +67,20 @@
         gsap.ticker.add((time) => {
             lenis.raf(time * 1000);
         });
-        gsap.ticker.add(() => {
-            ScrollTrigger.update();
-        });
         gsap.ticker.lagSmoothing(0);
+        window.portfolioLenis = lenis;
+
+        // Route anchor links through Lenis with fixed-header offset
+        document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            anchor.addEventListener('click', (e) => {
+                const hash = anchor.getAttribute('href');
+                if (!hash || hash === '#') return;
+                const target = document.querySelector(hash);
+                if (!target) return;
+                e.preventDefault();
+                lenis.scrollTo(target, { offset: hash === '#home' ? 0 : -90 });
+            });
+        });
 
         let lastWinWidth = window.innerWidth;
         function resize() {
@@ -140,12 +150,12 @@
 
                 const angle = (time * 0.35) + (p.seed * Math.PI * 2);
                 const ringNoise = (p.seedX - 0.5) * 8;
-                const orbitRadiusX = Math.max(Math.min(width * 0.42, 460), rect2.width * 0.58) + ringNoise;
-                const orbitRadiusY = Math.max(95, rect2.height * 0.72) + ringNoise;
+                const orbitRadiusX = Math.max(Math.min(width * 0.46, 540), rect2.width * 0.62) + ringNoise;
+                const orbitRadiusY = Math.max(130, rect2.height * 0.95) + ringNoise;
 
                 const t2X = bottomCenter.x + Math.cos(angle) * orbitRadiusX;
                 const t2Y = bottomCenter.y + Math.sin(angle) * orbitRadiusY + (Math.cos(angle) * 16);
-                p.targetAlpha = lerp(p.baseAlpha, 0.35, progress);
+                p.targetAlpha = lerp(p.baseAlpha, 0.16, progress);
 
                 const baseX = lerp(t1X, t2X, progress);
                 const baseY = lerp(t1Y, t2Y, progress);
@@ -172,20 +182,21 @@
 
                 let currentParticleAlpha = (i >= 1200) ? p.currentAlpha * excessAlpha : p.currentAlpha;
                 const scatterAlphaDim = 1.0 - scatterWeight * 0.25;
-                const renderAlpha = currentParticleAlpha * depthAlpha * scatterAlphaDim * heroFade;
+                const footerGrainEase = 1.0 - smoothstep(0.75, 1.0, progress) * 0.45;
+                const renderAlpha = currentParticleAlpha * depthAlpha * scatterAlphaDim * footerGrainEase * heroFade;
 
                 const drawX = baseX + finalOffsetX * scatterBoost;
                 const drawY = baseY + finalOffsetY * scatterBoost;
 
                 if (i === 1199) {
                     ctx.fillStyle = isLight ? '#2B1A11' : '#ffffff';
-                    ctx.globalAlpha = heroFade;
+                    ctx.globalAlpha = heroFade * footerGrainEase;
                     ctx.beginPath();
                     ctx.arc(drawX, drawY, 4.5, 0, Math.PI * 2);
                     ctx.fill();
                 } else {
                     ctx.fillStyle = isLight ? '#2B1A11' : p.color;
-                    ctx.globalAlpha = isLight ? Math.min(1.0, renderAlpha * 2.2) : renderAlpha;
+                    ctx.globalAlpha = isLight ? Math.min(0.45, renderAlpha * 1.4) : renderAlpha;
                     ctx.beginPath();
                     ctx.arc(drawX, drawY, isLight ? renderSize * 1.15 : renderSize, 0, Math.PI * 2);
                     ctx.fill();

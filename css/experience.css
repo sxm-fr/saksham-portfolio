@@ -1,0 +1,203 @@
+/* === EXPERIENCE SECTION === */
+.experience-section {
+    background-color: transparent;
+    padding: 110px 5vw;
+    position: relative;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-inner {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+}
+
+.experience-header-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.experience-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(2.5rem, 5.5vw, 4rem);
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+}
+
+.experience-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.experience-card {
+    background: rgba(13, 13, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 2rem 2.25rem;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.experience-card:hover {
+    border-color: rgba(182, 115, 236, 0.35);
+    background: rgba(20, 18, 32, 0.72);
+    transform: translateY(-2px);
+}
+
+.experience-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.experience-role {
+    font-family: var(--font-family, 'Plus Jakarta Sans', sans-serif);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+}
+
+.experience-org {
+    font-size: 0.92rem;
+    color: #a1a1aa;
+    margin-top: 4px;
+}
+
+.experience-period {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #B673EC;
+    background: rgba(182, 115, 236, 0.12);
+    border: 1px solid rgba(182, 115, 236, 0.25);
+    padding: 5px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.experience-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.experience-bullets li {
+    position: relative;
+    padding-left: 16px;
+}
+
+.experience-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background-color: #B673EC;
+}
+
+.experience-summary {
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.94rem;
+    line-height: 1.6;
+}
+
+.experience-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+}
+
+.experience-tech span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #d4d4d8;
+    letter-spacing: 0.03em;
+}
+
+@media (max-width: 768px) {
+    .experience-section {
+        padding: 80px 5vw;
+    }
+    .experience-card {
+        padding: 1.5rem;
+    }
+}
+
+/* === LIGHT MODE OVERRIDES: EXPERIENCE === */
+[data-theme="light"] .experience-section {
+    border-bottom: 1px solid rgba(114, 66, 42, 0.18);
+}
+
+[data-theme="light"] .experience-title {
+    color: #000000;
+    font-family: 'Agrave Pro', 'Plus Jakarta Sans', sans-serif;
+}
+
+[data-theme="light"] .experience-card {
+    background: rgba(214, 187, 154, 0.28);
+    border: 1px solid rgba(166, 106, 69, 0.3);
+}
+
+[data-theme="light"] .experience-card:hover {
+    background: rgba(214, 187, 154, 0.45);
+    border-color: rgba(114, 66, 42, 0.5);
+}
+
+[data-theme="light"] .experience-role {
+    color: #000000;
+}
+
+[data-theme="light"] .experience-org {
+    color: #4A2A1A;
+}
+
+[data-theme="light"] .experience-period {
+    color: #4A2A1A;
+    background: rgba(166, 106, 69, 0.18);
+    border-color: rgba(114, 66, 42, 0.3);
+}
+
+[data-theme="light"] .experience-bullets,
+[data-theme="light"] .experience-summary {
+    color: #2B1A11;
+}
+
+[data-theme="light"] .experience-bullets li::before {
+    background-color: #72422A;
+}
+
+[data-theme="light"] .experience-tech span {
+    background: rgba(166, 106, 69, 0.18);
+    border-color: rgba(114, 66, 42, 0.28);
+    color: #2B1A11;
+}

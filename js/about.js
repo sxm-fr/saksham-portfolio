@@ -1,7 +1,7 @@
 // === INTRO SECTION SWITCHER & SCROLL REVEAL ===
 // --- Intro Section Switcher & Scroll Reveal ---
         const roleStatements = {
-            anyone: "I'm Saksham— a Data Science Enthusiast who blends creativity, technology, and a little vibe-coding into experiences that feel genuinely human.",
+            anyone: "I'm Saksham— a Data Science Enthusiast who blends creativity, technology, and rapid prototyping into experiences that feel genuinely human.",
             developer: "I'm Saksham— a developer focused on clean architecture, scalable algorithms, data science pipelines, and building robust backends with high performance.",
             designers: "I'm Saksham— an interactive builder dedicated to fluid micro-animations, glassmorphic aesthetics, and craft-driven web experiences.",
             engineers: "I'm Saksham— an engineering mind transforming complex datasets and machine learning concepts into elegant, functional digital solutions."

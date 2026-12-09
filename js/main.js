@@ -63,7 +63,7 @@ function initScrollSpy() {
     if (!navLinks.length) return;
 
     // Sections order as they appear on the page
-    const sectionIds = ['home', 'about', 'ideas', 'experience', 'projects', 'contacts'];
+    const sectionIds = ['home', 'about', 'experience', 'ideas', 'projects', 'contacts'];
 
     function updateActiveSection() {
         const navLinks = document.querySelectorAll('.nav-links a');
@@ -105,10 +105,33 @@ function initScrollSpy() {
     updateActiveSection();
 }
 
+// --- Scroll Reveal for "Let's talk." Editorial Underline ---
+function initLetsTalkUnderline() {
+    const accent = document.getElementById('letsTalkAccent');
+    if (!accent) return;
+
+    if (!('IntersectionObserver' in window)) {
+        accent.classList.add('in-view');
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                accent.classList.add('in-view');
+                observer.unobserve(accent);
+            }
+        });
+    }, { threshold: 0.35 });
+
+    observer.observe(accent);
+}
+
 // --- Initialize Everything on DOM Ready ---
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initScrollSpy();
+    initLetsTalkUnderline();
 
     if (typeof lucide !== 'undefined' && lucide.createIcons) {
         lucide.createIcons();

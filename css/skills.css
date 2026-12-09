@@ -8,6 +8,10 @@
             padding: 100px 20px;
             position: relative;
             z-index: 2;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .skills-section-tag {
+            margin-bottom: 12px;
         }
         .section-title {
             font-size: 2.5rem;
@@ -77,6 +81,9 @@
         }
 
 /* === LIGHT MODE OVERRIDES: SKILLS === */
+[data-theme="light"] .section {
+    border-bottom: 1px solid rgba(114, 66, 42, 0.18);
+}
 [data-theme="light"] .section-title {
     background: linear-gradient(90deg, #2B1A11, #4A2A1A);
     -webkit-background-clip: text;
