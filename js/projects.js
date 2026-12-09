@@ -11,7 +11,13 @@
             if (cards.length === 0) return;
 
             function getScrollDistance() {
-                return track.scrollWidth - window.innerWidth;
+                return Math.max(0, track.scrollWidth - window.innerWidth);
+            }
+
+            if (getScrollDistance() <= 0) {
+                const progressWrap = document.querySelector('.projects-progress');
+                if (progressWrap) progressWrap.style.display = 'none';
+                return;
             }
 
             const tween = gsap.to(track, {
