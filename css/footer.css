@@ -102,6 +102,18 @@
             text-decoration-color: var(--nav-underline);
             text-underline-offset: 4px;
         }
+        .connect-arrow {
+            display: inline-block;
+            font-size: 0.72em;
+            line-height: 1;
+            vertical-align: 0.08em;
+            opacity: 0.75;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+        .footer-nav-list a:hover .connect-arrow {
+            opacity: 1;
+            transform: translate(1.5px, -1.5px);
+        }
         .email-link {
             font-size: clamp(1.2rem, 2.5vw, 2.2rem);
             color: #ffffff;
