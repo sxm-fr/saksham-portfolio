@@ -119,10 +119,11 @@ function initLetsTalkUnderline() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 accent.classList.add('in-view');
-                observer.unobserve(accent);
+            } else {
+                accent.classList.remove('in-view');
             }
         });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
 
     observer.observe(accent);
 }
