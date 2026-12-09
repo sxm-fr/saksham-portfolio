@@ -118,7 +118,7 @@
 }
 
 .nav-name .text-type__content {
-    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    background: linear-gradient(90deg, #ffffff 0%, #E2B6FF 45%, #B673EC 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -141,9 +141,10 @@
 }
 
 .nav-name:not(:has(.text-type)) {
-    background: linear-gradient(90deg, var(--cyan), var(--magenta));
+    background: linear-gradient(90deg, #ffffff 0%, #E2B6FF 45%, #B673EC 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 [data-theme="light"] .nav-name:not(:has(.text-type)) {

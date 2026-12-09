@@ -149,9 +149,9 @@
                 const t1Y = p.t1.y * height;
 
                 const angle = (time * 0.35) + (p.seed * Math.PI * 2);
-                const ringNoise = (p.seedX - 0.5) * 8;
-                const orbitRadiusX = Math.max(Math.min(width * 0.46, 540), rect2.width * 0.62) + ringNoise;
-                const orbitRadiusY = Math.max(130, rect2.height * 0.95) + ringNoise;
+                const ringNoise = (p.seedX - 0.5) * 6;
+                const orbitRadiusX = Math.min(width * 0.34, Math.max(180, rect2.width * 0.36)) + ringNoise;
+                const orbitRadiusY = Math.min(90, Math.max(58, rect2.height * 0.46)) + ringNoise;
 
                 const t2X = bottomCenter.x + Math.cos(angle) * orbitRadiusX;
                 const t2Y = bottomCenter.y + Math.sin(angle) * orbitRadiusY + (Math.cos(angle) * 16);
