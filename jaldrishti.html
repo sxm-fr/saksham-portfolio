@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JalDrishti — Documentation | Saksham Kumar Jaiswal</title>
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+
+    <!-- Favicon & Fonts -->
+    <link rel="icon" type="image/svg+xml" href="images/fav.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Early Theme Initializer -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/jaldrishti.css">
+</head>
+<body>
+    <!-- Left Screen Controls -->
+    <aside class="screen-left-controls" aria-label="Screen controls">
+        <a href="index.html" class="screen-fav-link" title="Back to Portfolio" aria-label="Portfolio Home">
+            <img src="images/fav-dark.png" alt="Saksham" class="fav-icon-dark" width="28" height="28">
+            <svg class="fav-svg-icon screen-fav fav-icon-light" viewBox="0 0 64 64" fill="none">
+                <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+            </svg>
+        </a>
+        <button class="theme-toggle-pure" id="theme-toggle" aria-label="Toggle light and dark mode" title="Switch Theme">
+            <svg class="theme-vector-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="theme-vector-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Right Screen Controls -->
+    <aside class="screen-right-controls" aria-label="Résumé link">
+        <a href="images/resume.pdf" target="_blank" rel="noopener noreferrer" class="screen-resume-btn" title="View Résumé">
+            <span>Résumé</span>
+            <svg class="resume-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+        </a>
+    </aside>
+
+    <!-- Top Documentation Navigation -->
+    <nav class="notch" aria-label="JalDrishti documentation navigation">
+        <div class="notch-left">
+            <a href="index.html#projects" class="notch-brand" aria-label="Portfolio">
+                <svg class="fav-svg-icon notch-fav" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                    <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                    <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+                </svg>
+                <span class="notch-divider" aria-hidden="true">|</span>
+                <span class="nav-name">JalDrishti</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#deliverables">Outcomes</a></li>
+        </ul>
+    </nav>
+
+    <main class="docs-main">
+        <div class="docs-container">
+            <!-- Documentation Hero -->
+            <header class="docs-hero">
+                <a href="index.html#projects" class="docs-breadcrumb">← Back to Portfolio Projects</a>
+                <div class="intro-dot-matrix-bg" aria-hidden="true"></div>
+                <div class="intro-tag">
+                    <span class="intro-tag-dot"></span>
+                    <span class="intro-tag-text">DOCS / SIH 2026 · PS 26015</span>
+                </div>
+                <div class="intro-title-wrapper">
+                    <h1 class="docs-title">JalDrishti</h1>
+                    <div class="intro-dots-pattern" aria-hidden="true">
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+                        <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                    </div>
+                </div>
+                <p class="docs-lead">
+                    Geospatial Watershed Monitoring &amp; Evidence Management System integrating geo-coded field images with 30&nbsp;m SRISHTI–DRISHTI and Sentinel-2 satellite imagery, YOLO11 visual detection, and a FastAPI analytical workflow.
+                </p>
+
+                <div class="docs-status-row">
+                    <span class="docs-wip-badge">
+                        <span class="docs-wip-dot" aria-hidden="true"></span>
+                        Under Active Development · Team Leader
+                    </span>
+                    <a href="https://drive.google.com/drive/folders/1ibmzWpl_nK7aBhQurs22R9kqh9fPAQwC" target="_blank" rel="noopener noreferrer" class="docs-ext-link">
+                        <span>PS Additional Information (Drive)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/sxm-fr/" target="_blank" rel="noopener noreferrer" class="docs-ext-link">
+                        <span>GitHub (@sxm-fr)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="docs-meta-grid">
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Organization</span>
+                        <span class="docs-meta-value">Ministry of Rural Development</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Department</span>
+                        <span class="docs-meta-value">Dept. of Land Resources (DoLR)</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Theme · Category</span>
+                        <span class="docs-meta-value">Agriculture, FoodTech &amp; Rural Dev · Software</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Problem Statement ID</span>
+                        <span class="docs-meta-value">26015 (Smart India Hackathon 2026)</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Docs Body -->
+            <div class="docs-layout">
+                <aside class="docs-toc" aria-label="On this page">
+                    <span class="docs-toc-heading">Documentation</span>
+                    <ul class="docs-toc-list">
+                        <li><a href="#overview" class="active">01. Overview</a></li>
+                        <li><a href="#problem">02. Problem Statement</a></li>
+                        <li><a href="#architecture">03. System Architecture</a></li>
+                        <li><a href="#modules">04. Core Modules &amp; Stack</a></li>
+                        <li><a href="#deliverables">05. Expected Outcomes</a></li>
+                    </ul>
+                </aside>
+
+                <div class="docs-content">
+                    <!-- 01. Overview -->
+                    <section class="docs-section" id="overview">
+                        <span class="docs-section-num">01 / OVERVIEW</span>
+                        <h2 class="docs-section-title">Turning Geo-Coded Field Photos into Spatial Evidence</h2>
+                        <p class="docs-prose">
+                            Watershed development programs across rural and semi-arid regions of India generate thousands of geo-tagged field photographs during monitoring and implementation. In practice, these images are mostly archived passively as proof-of-work attachments rather than analyzed alongside watershed boundaries, drainage networks, or satellite observations.
+                        </p>
+                        <p class="docs-prose">
+                            <strong>JalDrishti</strong> bridges field-level geo-coded imagery with remote sensing datasets from the <strong>SRISHTI–DRISHTI</strong> platform (30&nbsp;m spatial resolution) and <strong>Sentinel-2</strong> imagery. Built for Smart India Hackathon 2026, it pairs an interactive geospatial frontend with a FastAPI evidence workflow, NDVI/NDWI spectral analysis, and YOLO11-based visual detection to turn raw field uploads into verifiable watershed insights.
+                        </p>
+                    </section>
+
+                    <!-- 02. Problem Statement -->
+                    <section class="docs-section" id="problem">
+                        <span class="docs-section-num">02 / SIH 2026 · PS 26015</span>
+                        <h2 class="docs-section-title">Application of Geospatial Techniques for Geo-Coded Image Interpretation</h2>
+                        <p class="docs-prose">
+                            Traditional watershed monitoring relies heavily on fragmented manual surveys that are slow, resource-intensive, and narrow in spatial coverage. While geo-coded images capture exact field locations, lacking a unified visualization and GIS/RS analytical framework prevents planners from tracking intervention impacts over time.
+                        </p>
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>Operational Challenges</h3>
+                                <p>
+                                    Geo-tagged field photos remain disconnected from thematic layers, watershed boundaries, and temporal satellite trends—making it difficult to verify land degradation, check dams, drainage conditions, and vegetation recovery.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Research &amp; Platform Opportunity</h3>
+                                <p>
+                                    Consistent 30&nbsp;m satellite imagery from the <strong>SRISHTI–DRISHTI</strong> platform combined with Sentinel-2 multi-spectral bands enables repeatable thematic mapping and scientific, cost-effective watershed evaluation.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- 03. System Architecture -->
+                    <section class="docs-section" id="architecture">
+                        <span class="docs-section-num">03 / SYSTEM ARCHITECTURE</span>
+                        <h2 class="docs-section-title">End-to-End Geospatial &amp; Evidence Pipeline</h2>
+                        <p class="docs-prose">
+                            The system connects the web visualization client to a FastAPI backend that orchestrates two complementary analytical tracks: computer-vision inspection on geo-coded field photos and remote-sensing spectral index computation on satellite datasets.
+                        </p>
+
+                        <div class="docs-diagram-wrap">
+                            <svg class="docs-arch-svg" viewBox="0 0 920 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="JalDrishti system architecture diagram">
+                                <defs>
+                                    <marker id="archArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent)" />
+                                    </marker>
+                                </defs>
+
+                                <!-- Node 1: Field & Web Client -->
+                                <rect x="12" y="72" width="185" height="116" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="30" y="102" fill="var(--diag-accent)" font-family="monospace" font-size="11" font-weight="700">01 · CLIENT</text>
+                                <text x="30" y="126" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">Web GIS UI</text>
+                                <text x="30" y="148" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Geo-coded upload</text>
+                                <text x="30" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Thematic map views</text>
+
+                                <!-- Arrow 1 -> 2 -->
+                                <line x1="197" y1="130" x2="245" y2="130" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#archArrow)" />
+
+                                <!-- Node 2: FastAPI Core -->
+                                <rect x="250" y="72" width="195" height="116" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="268" y="102" fill="var(--diag-accent)" font-family="monospace" font-size="11" font-weight="700">02 · BACKEND</text>
+                                <text x="268" y="126" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">FastAPI Service</text>
+                                <text x="268" y="148" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Evidence workflow</text>
+                                <text x="268" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Spatial orchestration</text>
+
+                                <!-- Split arrows 2 -> 3a & 3b -->
+                                <path d="M 445 110 C 475 110, 475 62, 505 62" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#archArrow)" />
+                                <path d="M 445 150 C 475 150, 475 198, 505 198" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#archArrow)" />
+
+                                <!-- Node 3a: YOLO11 Vision -->
+                                <rect x="510" y="14" width="190" height="96" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="528" y="40" fill="var(--diag-accent)" font-family="monospace" font-size="11" font-weight="700">03A · VISION AI</text>
+                                <text x="528" y="63" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">YOLO11 Pipeline</text>
+                                <text x="528" y="84" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Evidence detection</text>
+
+                                <!-- Node 3b: Earth Engine / Sentinel-2 -->
+                                <rect x="510" y="150" width="190" height="96" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="528" y="176" fill="var(--diag-accent)" font-family="monospace" font-size="11" font-weight="700">03B · REMOTE SENSING</text>
+                                <text x="528" y="199" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">GEE &amp; Sentinel-2</text>
+                                <text x="528" y="220" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">NDVI · NDWI · 30m GIS</text>
+
+                                <!-- Merge arrows 3a & 3b -> 4 -->
+                                <path d="M 700 62 C 726 62, 726 110, 748 110" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#archArrow)" />
+                                <path d="M 700 198 C 726 198, 726 150, 748 150" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#archArrow)" />
+
+                                <!-- Node 4: Watershed Output -->
+                                <rect x="754" y="72" width="154" height="116" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-accent-2)" stroke-width="1.4" />
+                                <text x="770" y="102" fill="var(--diag-accent-2)" font-family="monospace" font-size="11" font-weight="700">04 · OUTPUT</text>
+                                <text x="770" y="126" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="15" font-weight="700">Thematic Maps</text>
+                                <text x="770" y="148" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Change tracking</text>
+                                <text x="770" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="12">Verified reports</text>
+                            </svg>
+                        </div>
+                    </section>
+
+                    <!-- 04. Modules & Stack -->
+                    <section class="docs-section" id="modules">
+                        <span class="docs-section-num">04 / CORE MODULES &amp; STACK</span>
+                        <h2 class="docs-section-title">Implemented Capabilities &amp; Technical Stack</h2>
+
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>Evidence Management Workflow (FastAPI)</h3>
+                                <p>
+                                    Handles frontend-to-backend evidence ingestion for geo-tagged field photographs, associating spatial coordinates with watershed intervention records and detection results.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>YOLO11 Field Image Detection</h3>
+                                <p>
+                                    Integrates YOLO11 object detection directly into the evidence pipeline to surface visual features and intervention indicators inside uploaded field images.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Sentinel-2 &amp; SRISHTI–DRISHTI Analysis</h3>
+                                <p>
+                                    Combines geo-coded coordinates with Sentinel-2 multi-spectral imagery and 30&nbsp;m SRISHTI–DRISHTI spatial layers via Google Earth Engine to monitor vegetation health and water bodies.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Team Leadership (SIH 2026)</h3>
+                                <p>
+                                    Directed overall system architecture, task coordination across frontend, backend, GIS, and AI sub-modules, and iterative alignment with DoLR PS 26015 objectives.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="docs-formula-row">
+                            <span class="docs-formula">NDVI = (NIR − Red) / (NIR + Red)</span>
+                            <span class="docs-formula">NDWI = (Green − NIR) / (Green + NIR)</span>
+                        </div>
+
+                        <table class="docs-stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Layer</th>
+                                    <th>Technologies</th>
+                                    <th>Role in JalDrishti</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Backend API</td>
+                                    <td>Python, FastAPI</td>
+                                    <td>Evidence workflow orchestration, request handling, and service integration</td>
+                                </tr>
+                                <tr>
+                                    <td>Computer Vision</td>
+                                    <td>YOLO11</td>
+                                    <td>Automated image detection across geo-tagged field evidence photos</td>
+                                </tr>
+                                <tr>
+                                    <td>Geospatial &amp; RS</td>
+                                    <td>Google Earth Engine, Sentinel-2, GIS</td>
+                                    <td>NDVI vegetation &amp; NDWI water-body analysis, boundary alignment, thematic layers</td>
+                                </tr>
+                                <tr>
+                                    <td>Frontend Client</td>
+                                    <td>JavaScript, HTML5, CSS3</td>
+                                    <td>Interactive map visualization, evidence views, and spatial change inspection</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- 05. Expected Outcomes -->
+                    <section class="docs-section" id="deliverables">
+                        <span class="docs-section-num">05 / EXPECTED OUTCOMES</span>
+                        <h2 class="docs-section-title">PS 26015 Deliverables &amp; Development Status</h2>
+                        <p class="docs-prose">
+                            The project is currently under active development in collaboration with the SIH team toward the seven core solution deliverables defined by the Department of Land Resources (DoLR):
+                        </p>
+                        <ul class="docs-deliverables-list">
+                            <li>
+                                <span class="docs-deliv-key">[a]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Integrated Geospatial Visualization Framework</strong>
+                                    <p>GIS and remote sensing framework pairing field geo-coded images with SRISHTI–DRISHTI satellite data.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[b]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Improved Geo-Coded Image Interpretation</strong>
+                                    <p>Translating raw geo-tagged photographs into analytical insights on land use, vegetation status, water resources, and interventions.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[c]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Thematic Maps &amp; Visualization Products</strong>
+                                    <p>Generating land use, drainage, vegetation, watershed intervention, and spatial change detection outputs.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[d]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Enhanced Watershed Monitoring &amp; Assessment</strong>
+                                    <p>Improving accuracy and efficiency when tracking watershed implementation and development outcomes.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[e]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Scientific Support for Decision-Making</strong>
+                                    <p>Providing spatially validated, visually interpretable evidence for planners and administrators.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[f]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Scalable &amp; Cost-Effective Monitoring Approach</strong>
+                                    <p>Repeatable methodology adaptable across diverse rural and semi-arid watershed regions.</p>
+                                </div>
+                            </li>
+                            <li>
+                                <span class="docs-deliv-key">[g]</span>
+                                <div class="docs-deliv-body">
+                                    <strong>Strengthening SRISHTI–DRISHTI Platform Usage</strong>
+                                    <p>Expanding practical adoption of SRISHTI–DRISHTI 30&nbsp;m satellite imagery for watershed interpretation.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <footer class="docs-footer-bar">
+                <a href="index.html#projects" class="docs-ext-link">← Back to Portfolio</a>
+                <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    Back to top ↑
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+        (function initDocsTocSpy() {
+            const tocLinks = document.querySelectorAll('.docs-toc-list a');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = Array.from(tocLinks).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+            if (!tocLinks.length || !sections.length) return;
+
+            const setActive = (id) => {
+                tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setActive('#' + entry.target.id);
+                    }
+                });
+            }, { rootMargin: '-20% 0px -65% 0px' });
+
+            sections.forEach(sec => observer.observe(sec));
+        })();
+    </script>
+</body>
+</html>
