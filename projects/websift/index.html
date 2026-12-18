@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScrapeFlow — Case Study &amp; Engineering Documentation | Saksham Kumar Jaiswal</title>
-    <meta name="description" content="Complete engineering case study of ScrapeFlow: a full-stack, SSRF-hardened web scraping platform built with React 19, Vite 6, FastAPI, Python, Playwright, SQLite, and Docker.">
+    <title>WebSift — Case Study &amp; Engineering Documentation | Saksham Kumar Jaiswal</title>
+    <meta name="description" content="Complete engineering case study of WebSift: a full-stack, SSRF-hardened web scraping platform built with React 19, Vite 6, FastAPI, Python, Playwright, SQLite, and Docker.">
 
     <!-- Vercel Web Analytics -->
     <script>
@@ -33,7 +33,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="../../css/jaldrishti.css">
-    <link rel="stylesheet" href="../../css/scrapeflow.css">
+    <link rel="stylesheet" href="../../css/websift.css">
 </head>
 <body>
     <!-- Left Screen Controls -->
@@ -68,7 +68,7 @@
     </aside>
 
     <!-- Top Case Study Navigation -->
-    <nav class="notch" aria-label="ScrapeFlow case study navigation">
+    <nav class="notch" aria-label="WebSift case study navigation">
         <div class="notch-left">
             <a href="../../index.html#projects" class="notch-brand" aria-label="Portfolio Projects">
                 <svg class="fav-svg-icon notch-fav" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -77,7 +77,7 @@
                     <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
                 </svg>
                 <span class="notch-divider" aria-hidden="true">|</span>
-                <span class="nav-name">ScrapeFlow</span>
+                <span class="nav-name">WebSift</span>
             </a>
         </div>
         <ul class="nav-links">
@@ -103,7 +103,7 @@
                             <span class="intro-tag-text">CASE STUDY / FULL-STACK ENGINEERING</span>
                         </div>
                         <div class="intro-title-wrapper">
-                            <h1 class="docs-title">ScrapeFlow</h1>
+                            <h1 class="docs-title">WebSift</h1>
                             <div class="intro-dots-pattern" aria-hidden="true">
                                 <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
                                 <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
@@ -113,7 +113,7 @@
                         </div>
                         <p class="sf-subtitle">A secure, full-stack web scraping platform built from the ground up.</p>
                         <p class="docs-lead">
-                            ScrapeFlow was developed to provide a practical way to extract structured information from websites using a clean interface, configurable selectors, pagination, and downloadable data formats.
+                            WebSift was developed to provide a practical way to extract structured information from websites using a clean interface, configurable selectors, pagination, and downloadable data formats.
                         </p>
 
                         <div class="sf-stack-pills">
@@ -152,11 +152,8 @@
 
                     <figure class="sf-hero-media">
                         <div class="sf-shot-frame">
-                            <img src="../../images/scrapeflow/01-main-interface.png" alt="ScrapeFlow main dark-mode interface showing the Drop & Scrape terminal, History sidebar, and Public Demo Browser Only badge">
+                            <img src="../../images/websift/01-main-interface.png" alt="WebSift main dark-mode interface showing the Drop & Scrape terminal, History sidebar, and Public Demo Browser Only badge">
                         </div>
-                        <figcaption class="sf-shot-caption">
-                            Fig 01 — ScrapeFlow landing interface in Public Demo Mode (captured at 1440×900 via Playwright against the isolated test backend).
-                        </figcaption>
                     </figure>
                 </div>
 
@@ -203,12 +200,12 @@
                     <!-- SECTION 2: PROJECT OVERVIEW -->
                     <section class="docs-section" id="overview">
                         <span class="docs-section-num">01 / PROJECT OVERVIEW</span>
-                        <h2 class="docs-section-title">Why I Built ScrapeFlow</h2>
+                        <h2 class="docs-section-title">Why I Built WebSift</h2>
                         <p class="docs-prose">
                             Extracting structured records from web pages usually means writing disposable Python scripts, debugging CSS selectors in terminal loops, and repeatedly fixing edge cases like relative links, pagination cycles, missing HTML attributes, and garbled Unicode characters in Excel CSVs.
                         </p>
                         <p class="docs-prose">
-                            I built <strong>ScrapeFlow</strong> (internally initialized as <em>ScrapeCode</em>; the FastAPI OpenAPI title remains <span class="sf-inline-code">ScrapeCode API v1.2.0</span>) as an internship-ready full-stack engineering project that goes well beyond basic CRUD. My goal was to combine a crisp React interface with real backend systems work: SSRF and DNS-rebinding defense, strict Pydantic validation, explicit resource caps, automated testing across backend and browser layers, and zero-cost cloud deployment.
+                            I built <strong>WebSift</strong> (internally initialized as <em>ScrapeCode</em>; the FastAPI OpenAPI title remains <span class="sf-inline-code">ScrapeCode API v1.2.0</span>) as an internship-ready full-stack engineering project that goes well beyond basic CRUD. My goal was to combine a crisp React interface with real backend systems work: SSRF and DNS-rebinding defense, strict Pydantic validation, explicit resource caps, automated testing across backend and browser layers, and zero-cost cloud deployment.
                         </p>
                         <div class="docs-subgrid">
                             <div class="docs-subitem">
@@ -231,7 +228,7 @@
                         <span class="docs-section-num">02 / THE DEVELOPMENT JOURNEY</span>
                         <h2 class="docs-section-title">Chronological Making Process (Git-Verified)</h2>
                         <p class="docs-prose">
-                            Rather than building everything at once, ScrapeFlow evolved across eight verified stages in Git history between November 30 and December 18, 2026—starting from a minimal dark prompt bar and progressively layering extraction capabilities, SSRF defenses, test harnesses, and production deployment.
+                            Rather than building everything at once, WebSift evolved across eight verified stages in Git history between November 30 and December 18, 2026—starting from a minimal dark prompt bar and progressively layering extraction capabilities, SSRF defenses, test harnesses, and production deployment.
                         </p>
 
                         <div class="sf-timeline">
@@ -301,7 +298,7 @@
                                 </div>
                                 <figure class="sf-shot-figure">
                                     <div class="sf-shot-frame">
-                                        <img src="../../images/scrapeflow/02-selector-config.png" alt="Expanded ScrapeFlow selector configuration with item_selector, title and price custom fields, next_page_selector, and max_pages" loading="lazy">
+                                        <img src="../../images/websift/02-selector-config.png" alt="Expanded WebSift selector configuration with item_selector, title and price custom fields, next_page_selector, and max_pages" loading="lazy">
                                     </div>
                                     <figcaption class="sf-shot-caption">
                                         Fig 02 — Expanded CSS selector &amp; pagination builder (<span class="sf-inline-code">article.product_pod</span>, custom fields, <span class="sf-inline-code">li.next a</span>, and page limit).
@@ -331,7 +328,7 @@
                                 </div>
                                 <figure class="sf-shot-figure">
                                     <div class="sf-shot-frame">
-                                        <img src="../../images/scrapeflow/03-scraping-results.png" alt="ScrapeFlow multi-page scraping results showing 2 PAGES, HTTP 200, 3 extracted items, JSON output, and CSV/JSON export buttons" loading="lazy">
+                                        <img src="../../images/websift/03-scraping-results.png" alt="WebSift multi-page scraping results showing 2 PAGES, HTTP 200, 3 extracted items, JSON output, and CSV/JSON export buttons" loading="lazy">
                                     </div>
                                     <figcaption class="sf-shot-caption">
                                         Fig 03 — Multi-page extraction log (<span class="sf-inline-code">2 PAGES</span>, <span class="sf-inline-code">HTTP 200</span>, <span class="sf-inline-code">3 extracted items</span>) with CSV, JSON, and Copy actions.
@@ -383,7 +380,7 @@
                                 </div>
                                 <figure class="sf-shot-figure">
                                     <div class="sf-shot-frame">
-                                        <img src="../../images/scrapeflow/04-history-and-warnings.png" alt="ScrapeFlow local session history sidebar with saved queries and amber extraction warning banner" loading="lazy">
+                                        <img src="../../images/websift/04-history-and-warnings.png" alt="WebSift local session history sidebar with saved queries and amber extraction warning banner" loading="lazy">
                                     </div>
                                     <figcaption class="sf-shot-caption">
                                         Fig 04 — Local history mode (<span class="sf-inline-code">LOCAL SESSION</span>) surfacing amber warnings for unmatched selectors and stopped pagination.
@@ -446,7 +443,7 @@
                         </p>
 
                         <div class="docs-diagram-wrap">
-                            <svg class="docs-arch-svg" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScrapeFlow verified system architecture diagram">
+                            <svg class="docs-arch-svg" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WebSift verified system architecture diagram">
                                 <defs>
                                     <marker id="sfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent)" />
@@ -775,7 +772,7 @@
                         <span class="docs-section-num">07 / TESTING &amp; VALIDATION</span>
                         <h2 class="docs-section-title">Deterministic Offline-Safe Test Suites</h2>
                         <p class="docs-prose">
-                            ScrapeFlow uses deterministic, offline-safe tests across backend and browser layers so routine verification never flakes on third-party sites. The values below are verified directly against <span class="sf-inline-code">docs/TESTING.md</span> and <span class="sf-inline-code">README.md</span> from the ScrapeFlow repository.
+                            WebSift uses deterministic, offline-safe tests across backend and browser layers so routine verification never flakes on third-party sites. The values below are verified directly against <span class="sf-inline-code">docs/TESTING.md</span> and <span class="sf-inline-code">README.md</span> from the WebSift repository.
                         </p>
 
                         <div class="sf-test-grid">
@@ -817,7 +814,7 @@
                         <span class="docs-section-num">08 / DEPLOYMENT</span>
                         <h2 class="docs-section-title">Split Zero-Cost Cloud Architecture</h2>
                         <p class="docs-prose">
-                            ScrapeFlow runs at <strong>₹0/month</strong> on free-tier infrastructure: a static Vite SPA deployed on <strong>Vercel</strong> communicating over HTTPS REST (<span class="sf-inline-code">/api/v1</span>) with a containerized FastAPI service on <strong>Render Free</strong>.
+                            WebSift runs at <strong>₹0/month</strong> on free-tier infrastructure: a static Vite SPA deployed on <strong>Vercel</strong> communicating over HTTPS REST (<span class="sf-inline-code">/api/v1</span>) with a containerized FastAPI service on <strong>Render Free</strong>.
                         </p>
                         <div class="docs-subgrid">
                             <div class="docs-subitem">
@@ -868,7 +865,7 @@
                         <span class="docs-section-num">11 / FUTURE IMPROVEMENTS (PLANNED)</span>
                         <h2 class="docs-section-title">Potential Roadmap</h2>
                         <p class="docs-prose">
-                            The items below are planned future enhancements and are <strong>not currently implemented</strong> in ScrapeFlow:
+                            The items below are planned future enhancements and are <strong>not currently implemented</strong> in WebSift:
                         </p>
                         <ul class="sf-list">
                             <li>User authentication with per-user persistent database history (e.g., PostgreSQL).</li>
@@ -883,7 +880,7 @@
                     <section class="docs-section" id="explore">
                         <div class="sf-final-cta">
                             <span class="docs-section-num">12 / EXPLORE</span>
-                            <h2>Explore ScrapeFlow</h2>
+                            <h2>Explore WebSift</h2>
                             <p>Interested in the engineering behind it? Try the live demo or explore the full source code, test suites, and security docs on GitHub.</p>
                             <div class="sf-hero-actions">
                                 <a href="https://scrape-code-ebon.vercel.app/" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">

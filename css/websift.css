@@ -1,4 +1,4 @@
-/* === SCRAPEFLOW CASE STUDY EXTENSIONS === */
+/* === WEBSIFT CASE STUDY EXTENSIONS === */
 .sf-hero-grid {
     width: 100%;
     display: grid;
@@ -454,7 +454,7 @@
     }
 }
 
-/* === LIGHT MODE OVERRIDES: SCRAPEFLOW === */
+/* === LIGHT MODE OVERRIDES: WEBSIFT === */
 [data-theme="light"] .sf-subtitle {
     color: #4A2A1A;
 }
