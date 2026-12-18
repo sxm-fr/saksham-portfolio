@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScrapeFlow — Case Study &amp; Engineering Documentation | Saksham Kumar Jaiswal</title>
+    <meta name="description" content="Complete engineering case study of ScrapeFlow: a full-stack, SSRF-hardened web scraping platform built with React 19, Vite 6, FastAPI, Python, Playwright, SQLite, and Docker.">
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    </script>
+    <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+
+    <!-- Favicon & Fonts -->
+    <link rel="icon" type="image/svg+xml" href="../../images/fav.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Early Theme Initializer -->
+    <script>
+        (function() {
+            try {
+                var saved = localStorage.getItem('portfolio-theme');
+                if (saved === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/jaldrishti.css">
+    <link rel="stylesheet" href="../../css/scrapeflow.css">
+</head>
+<body>
+    <!-- Left Screen Controls -->
+    <aside class="screen-left-controls" aria-label="Screen controls">
+        <a href="../../index.html" class="screen-fav-link" title="Back to Portfolio" aria-label="Portfolio Home">
+            <img src="../../images/fav-dark.png" alt="Saksham" class="fav-icon-dark" width="28" height="28">
+            <svg class="fav-svg-icon screen-fav fav-icon-light" viewBox="0 0 64 64" fill="none">
+                <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+            </svg>
+        </a>
+        <button class="theme-toggle-pure" id="theme-toggle" aria-label="Toggle light and dark mode" title="Switch Theme">
+            <svg class="theme-vector-icon moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+            <svg class="theme-vector-icon sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+        </button>
+    </aside>
+
+    <!-- Right Screen Controls -->
+    <aside class="screen-right-controls" aria-label="Résumé link">
+        <a href="../../images/resume.pdf" target="_blank" rel="noopener noreferrer" class="screen-resume-btn" title="View Résumé">
+            <span>Résumé</span>
+            <svg class="resume-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H7M17 7V17"/>
+            </svg>
+        </a>
+    </aside>
+
+    <!-- Top Case Study Navigation -->
+    <nav class="notch" aria-label="ScrapeFlow case study navigation">
+        <div class="notch-left">
+            <a href="../../index.html#projects" class="notch-brand" aria-label="Portfolio Projects">
+                <svg class="fav-svg-icon notch-fav" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <path class="sj-bold" d="M36 16 H21 C15.8 16 13 19.2 13 23.8 C13 28.6 16.8 31 23.5 31.8 C30.5 32.6 34.5 35.4 34.5 40.8 C34.5 46.2 30.2 49.8 23.5 49.8 H13.5" />
+                    <path class="sj-bold" d="M48 18 V41 C48 47 43.8 50.5 37.5 50.5 C33.8 50.5 31 49.1 29.2 47" />
+                    <circle class="moon-brown" cx="48" cy="7.5" r="4.5" />
+                </svg>
+                <span class="notch-divider" aria-hidden="true">|</span>
+                <span class="nav-name">ScrapeFlow</span>
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#journey">Journey</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#security">Security</a></li>
+            <li><a href="#testing">Testing</a></li>
+        </ul>
+    </nav>
+
+    <main class="docs-main">
+        <div class="docs-container">
+            <!-- SECTION 1: HERO -->
+            <header class="docs-hero" id="top">
+                <a href="../../index.html#projects" class="docs-breadcrumb">← Back to Portfolio Projects</a>
+
+                <div class="sf-hero-grid">
+                    <div class="sf-hero-copy">
+                        <div class="intro-dot-matrix-bg" aria-hidden="true"></div>
+                        <div class="intro-tag">
+                            <span class="intro-tag-dot"></span>
+                            <span class="intro-tag-text">CASE STUDY / FULL-STACK ENGINEERING</span>
+                        </div>
+                        <div class="intro-title-wrapper">
+                            <h1 class="docs-title">ScrapeFlow</h1>
+                            <div class="intro-dots-pattern" aria-hidden="true">
+                                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                                <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+                                <span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+                                <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                            </div>
+                        </div>
+                        <p class="sf-subtitle">A secure, full-stack web scraping platform built from the ground up.</p>
+                        <p class="docs-lead">
+                            ScrapeFlow was developed to provide a practical way to extract structured information from websites using a clean interface, configurable selectors, pagination, and downloadable data formats.
+                        </p>
+
+                        <div class="sf-stack-pills">
+                            <span class="sf-pill">React 19</span>
+                            <span class="sf-pill">Vite 6</span>
+                            <span class="sf-pill">Tailwind CSS 3</span>
+                            <span class="sf-pill">FastAPI</span>
+                            <span class="sf-pill">Python</span>
+                            <span class="sf-pill">HTTPX</span>
+                            <span class="sf-pill">BeautifulSoup4</span>
+                            <span class="sf-pill">Playwright</span>
+                            <span class="sf-pill">SQLite (WAL)</span>
+                            <span class="sf-pill">Docker</span>
+                            <span class="sf-pill">Vercel</span>
+                            <span class="sf-pill">Render</span>
+                        </div>
+
+                        <div class="sf-hero-actions">
+                            <a href="https://scrape-code-ebon.vercel.app/" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                                <span>Live Demo</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                </svg>
+                            </a>
+                            <a href="https://github.com/sxm-fr/Scrape-code" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--ghost">
+                                <span>GitHub Repository</span>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                </svg>
+                            </a>
+                            <a href="#overview" class="sf-btn sf-btn--ghost">
+                                <span>Scroll to Case Study ↓</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <figure class="sf-hero-media">
+                        <div class="sf-shot-frame">
+                            <img src="../../images/scrapeflow/01-main-interface.png" alt="ScrapeFlow main dark-mode interface showing the Drop & Scrape terminal, History sidebar, and Public Demo Browser Only badge">
+                        </div>
+                        <figcaption class="sf-shot-caption">
+                            Fig 01 — ScrapeFlow landing interface in Public Demo Mode (captured at 1440×900 via Playwright against the isolated test backend).
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <div class="docs-meta-grid">
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Author</span>
+                        <span class="docs-meta-value">Saksham Kumar Jaiswal · B.Tech CSE (Data Science)</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">API Contract</span>
+                        <span class="docs-meta-value">FastAPI /api/v1 (OpenAPI v1.2.0)</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Verified Suites</span>
+                        <span class="docs-meta-value">150 backend pytest · 16 Playwright E2E</span>
+                    </div>
+                    <div class="docs-meta-item">
+                        <span class="docs-meta-label">Hosting</span>
+                        <span class="docs-meta-value">Vercel (Frontend) + Render Free Docker (Backend)</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Docs Two-Column Body -->
+            <div class="docs-layout">
+                <aside class="docs-toc" aria-label="Case study sections">
+                    <span class="docs-toc-heading">Case Study</span>
+                    <ul class="docs-toc-list">
+                        <li><a href="#overview" class="active">01. Project Overview</a></li>
+                        <li><a href="#journey">02. Development Journey</a></li>
+                        <li><a href="#architecture">03. System Architecture</a></li>
+                        <li><a href="#features">04. Technical Features</a></li>
+                        <li><a href="#security">05. Security Engineering</a></li>
+                        <li><a href="#challenges">06. Engineering Challenges</a></li>
+                        <li><a href="#testing">07. Testing &amp; Validation</a></li>
+                        <li><a href="#deployment">08. Deployment</a></li>
+                        <li><a href="#demo-mode">09. Public Demo Mode</a></li>
+                        <li><a href="#learnings">10. What I Learned</a></li>
+                        <li><a href="#future">11. Future Improvements</a></li>
+                    </ul>
+                </aside>
+
+                <div class="docs-content">
+                    <!-- SECTION 2: PROJECT OVERVIEW -->
+                    <section class="docs-section" id="overview">
+                        <span class="docs-section-num">01 / PROJECT OVERVIEW</span>
+                        <h2 class="docs-section-title">Why I Built ScrapeFlow</h2>
+                        <p class="docs-prose">
+                            Extracting structured records from web pages usually means writing disposable Python scripts, debugging CSS selectors in terminal loops, and repeatedly fixing edge cases like relative links, pagination cycles, missing HTML attributes, and garbled Unicode characters in Excel CSVs.
+                        </p>
+                        <p class="docs-prose">
+                            I built <strong>ScrapeFlow</strong> (internally initialized as <em>ScrapeCode</em>; the FastAPI OpenAPI title remains <span class="sf-inline-code">ScrapeCode API v1.2.0</span>) as an internship-ready full-stack engineering project that goes well beyond basic CRUD. My goal was to combine a crisp React interface with real backend systems work: SSRF and DNS-rebinding defense, strict Pydantic validation, explicit resource caps, automated testing across backend and browser layers, and zero-cost cloud deployment.
+                        </p>
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>Who It Is For</h3>
+                                <p>
+                                    Built for developers, data-science learners, and technical reviewers who want a quick way to inspect public HTML structure, test custom CSS selectors and pagination, and download clean JSON or Excel-ready CSV datasets.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Core Functionality</h3>
+                                <p>
+                                    Paste any public HTTP/HTTPS URL for zero-config metadata, heading, link, and image extraction—or expand the selector builder to extract repeating item records (<span class="sf-inline-code">item_selector</span>, custom fields with <span class="sf-inline-code">@attr</span>, and multi-page pagination) with transparent warnings.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 3: THE DEVELOPMENT JOURNEY -->
+                    <section class="docs-section" id="journey">
+                        <span class="docs-section-num">02 / THE DEVELOPMENT JOURNEY</span>
+                        <h2 class="docs-section-title">Chronological Making Process (Git-Verified)</h2>
+                        <p class="docs-prose">
+                            Rather than building everything at once, ScrapeFlow evolved across eight verified stages in Git history between November 30 and December 18, 2026—starting from a minimal dark prompt bar and progressively layering extraction capabilities, SSRF defenses, test harnesses, and production deployment.
+                        </p>
+
+                        <div class="sf-timeline">
+                            <!-- Stage 01 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 01 · Concept &amp; Frontend Shell</span>
+                                    <span class="sf-stage-date">Nov 30 – Dec 12, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">Minimal URL Terminal, PhotonKnot Canvas &amp; Branched History UI</h3>
+                                <p class="sf-stage-desc">
+                                    Started with a dark-mode React + Vite shell (<span class="sf-inline-code">App.jsx</span>, <span class="sf-inline-code">PhotonKnotBackground</span>), replaced early prompt presets with a focused bottom-center URL terminal (<span class="sf-inline-code">PromptBar</span>, <em>"Drop &amp; Scrape"</em>), built the collapsible <span class="sf-inline-code">BranchedMenu</span> history sidebar, and added a clear-history confirmation modal.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Kept the app as a single-route SPA (<span class="sf-inline-code">/</span>) without unnecessary client routing overhead, defaulting the sidebar open on desktop (<span class="sf-inline-code">&gt;=1024px</span>) and collapsed as a drawer on mobile.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Prevented accidental loss of saved runs by gating destructive clear actions behind a confirmation dialog and pinning Vite dev port <span class="sf-inline-code">3000</span> with an <span class="sf-inline-code">/api</span> proxy to FastAPI.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Stage 02 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 02 · Backend Foundation &amp; Early SSRF Guards</span>
+                                    <span class="sf-stage-date">Dec 13 – Dec 14, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">FastAPI Application, Pydantic Schemas &amp; Modular Scraping Engine</h3>
+                                <p class="sf-stage-desc">
+                                    After an initial experimental commit and revert (<span class="sf-inline-code">b4de65f</span> / <span class="sf-inline-code">fbbd253</span>), I structured the backend cleanly across <span class="sf-inline-code">config.py</span>, Pydantic v2 schemas, <span class="sf-inline-code">security.py</span>, <span class="sf-inline-code">scraper_engine.py</span>, and FastAPI routes wired to Vite's proxy.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Introduced SSRF URL validation, manual redirect limits, and response-size checks from day one rather than bolting security on at the end.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Split environment flags, bytecode, and virtualenvs cleanly out of Git tracking and established a shared <span class="sf-inline-code">core/exceptions.py</span> domain error hierarchy.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Stage 03 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 03 · Extraction, Pagination &amp; Dynamic Rendering</span>
+                                    <span class="sf-stage-date">Dec 15 – Dec 17, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">CSS Selectors, <span class="sf-inline-code">@attr</span> Parsing, Multi-Page Loops &amp; Playwright Sessions</h3>
+                                <p class="sf-stage-desc">
+                                    Implemented BeautifulSoup4 extraction in <span class="sf-inline-code">extractor.py</span> supporting repeating <span class="sf-inline-code">item_selector</span> containers, custom <span class="sf-inline-code">selector @attr</span> fields (including <span class="sf-inline-code">title</span> and <span class="sf-inline-code">star-rating</span> class extraction), relative URL resolution, <span class="sf-inline-code">next_page_selector</span> pagination, and optional Playwright Chromium rendering.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Reused a single <span class="sf-inline-code">DynamicBrowserSession</span> across paginated pages instead of launching a new Chromium instance per page, aborting heavy media and font subresources.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Eliminated infinite pagination cycles via a <span class="sf-inline-code">visited_urls</span> set, enforced <span class="sf-inline-code">extra="forbid"</span> and selector pairing rules on <span class="sf-inline-code">ScrapeRequest</span>, and surfaced unmatched selector warnings transparently.</p>
+                                    </div>
+                                </div>
+                                <figure class="sf-shot-figure">
+                                    <div class="sf-shot-frame">
+                                        <img src="../../images/scrapeflow/02-selector-config.png" alt="Expanded ScrapeFlow selector configuration with item_selector, title and price custom fields, next_page_selector, and max_pages" loading="lazy">
+                                    </div>
+                                    <figcaption class="sf-shot-caption">
+                                        Fig 02 — Expanded CSS selector &amp; pagination builder (<span class="sf-inline-code">article.product_pod</span>, custom fields, <span class="sf-inline-code">li.next a</span>, and page limit).
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                            <!-- Stage 04 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 04 · History Store, API Versioning &amp; Exports</span>
+                                    <span class="sf-stage-date">Dec 17, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">SQLite WAL Persistence, <span class="sf-inline-code">/api/v1</span> Contracts &amp; Excel-Safe Exports</h3>
+                                <p class="sf-stage-desc">
+                                    Added versioned <span class="sf-inline-code">/api/v1</span> routers (<span class="sf-inline-code">/scraper</span>, <span class="sf-inline-code">/history</span>, <span class="sf-inline-code">/export</span>), a SQLite WAL history store (<span class="sf-inline-code">history_store.py</span>) with automatic retention pruning, <span class="sf-inline-code">/health</span> readiness verification, UTF-8 JSON downloads, and RFC 4180 CSV exports.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Initialized SQLite WAL pragmas once per process path rather than on every request, and mounted legacy <span class="sf-inline-code">/api/*</span> aliases with <span class="sf-inline-code">include_in_schema=False</span>.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Fixed Excel encoding issues (such as <span class="sf-inline-code">£</span> currency symbols) by prepending a UTF-8 BOM (<span class="sf-inline-code">\ufeff</span>), skipping empty headers, and JSON-serializing nested dicts/lists in CSV cells.</p>
+                                    </div>
+                                </div>
+                                <figure class="sf-shot-figure">
+                                    <div class="sf-shot-frame">
+                                        <img src="../../images/scrapeflow/03-scraping-results.png" alt="ScrapeFlow multi-page scraping results showing 2 PAGES, HTTP 200, 3 extracted items, JSON output, and CSV/JSON export buttons" loading="lazy">
+                                    </div>
+                                    <figcaption class="sf-shot-caption">
+                                        Fig 03 — Multi-page extraction log (<span class="sf-inline-code">2 PAGES</span>, <span class="sf-inline-code">HTTP 200</span>, <span class="sf-inline-code">3 extracted items</span>) with CSV, JSON, and Copy actions.
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                            <!-- Stage 05 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 05 · Security Hardening &amp; Resource Caps</span>
+                                    <span class="sf-stage-date">Dec 16 – Dec 17, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">TCP IP Pinning, NAT64 SSRF Checks, Rate Limiting &amp; Body Bounds</h3>
+                                <p class="sf-stage-desc">
+                                    Hardened every trust boundary: added NAT64 (<span class="sf-inline-code">64:ff9b::/96</span>) IPv6 validation, built <span class="sf-inline-code">_SSRFSafeNetworkBackend</span> to pin HTTPX TCP sockets to validated public IPs, added <span class="sf-inline-code">RequestBodyLimitMiddleware</span> (<span class="sf-inline-code">256 KB</span>), wired SlowAPI rate limits with trusted-proxy IP parsing, and enforced per-page and scrape-wide extraction caps.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Ignored <span class="sf-inline-code">X-Forwarded-For</span> by default unless the TCP peer matches <span class="sf-inline-code">TRUSTED_PROXY_IPS</span>, walking the header right-to-left to stop IP spoofing.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Closed the classic DNS-rebinding TOCTOU window on static HTTPX fetches and enforced chunked request-body caps alongside <span class="sf-inline-code">Content-Length</span> checks.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Stage 06 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 06 · Frontend Integration &amp; Automated Testing</span>
+                                    <span class="sf-stage-date">Dec 17, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">150 Backend <span class="sf-inline-code">pytest</span> Cases &amp; 16 Playwright E2E Scenarios</h3>
+                                <p class="sf-stage-desc">
+                                    Wired <span class="sf-inline-code">src/lib/api.js</span> across <span class="sf-inline-code">PromptBar</span>, <span class="sf-inline-code">PromptFeed</span>, and <span class="sf-inline-code">HistorySidebar</span>, then built an offline-safe testing harness: 150 backend <span class="sf-inline-code">pytest</span> tests plus 16 Playwright E2E scenarios running against an isolated fixture server (<span class="sf-inline-code">e2e_backend.py</span>).
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Reset SlowAPI limiter state before and after every backend test via <span class="sf-inline-code">conftest.py</span> and served deterministic <span class="sf-inline-code">.test</span> fixtures in E2E while keeping real SSRF rejection active for loopback IPs.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Verified rate-limit errors (<span class="sf-inline-code">429</span>), SSRF blocks (<span class="sf-inline-code">400</span>), export failures (<span class="sf-inline-code">500</span> + recovery), mobile drawer behavior, and Public Demo Mode (<span class="sf-inline-code">403</span> fallback) with zero external network flakiness.</p>
+                                    </div>
+                                </div>
+                                <figure class="sf-shot-figure">
+                                    <div class="sf-shot-frame">
+                                        <img src="../../images/scrapeflow/04-history-and-warnings.png" alt="ScrapeFlow local session history sidebar with saved queries and amber extraction warning banner" loading="lazy">
+                                    </div>
+                                    <figcaption class="sf-shot-caption">
+                                        Fig 04 — Local history mode (<span class="sf-inline-code">LOCAL SESSION</span>) surfacing amber warnings for unmatched selectors and stopped pagination.
+                                    </figcaption>
+                                </figure>
+                            </article>
+
+                            <!-- Stage 07 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 07 · Containerized Deployment &amp; Live Verification</span>
+                                    <span class="sf-stage-date">Dec 17, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">Public Demo Hardening, Render Docker Blueprint &amp; Vercel Build</h3>
+                                <p class="sf-stage-desc">
+                                    Added <span class="sf-inline-code">PUBLIC_DEMO_MODE</span>, <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING</span> kill switch, <span class="sf-inline-code">backend/Dockerfile</span>, and <span class="sf-inline-code">render.yaml</span>—resolving a missing Debian <span class="sf-inline-code">libatomic1</span> dependency for Playwright's driver binary (<span class="sf-inline-code">ea4f2b4</span>)—and verified live scraping and JSON/CSV downloads on production.
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Split hosting across Vercel (static React bundle) and Render Free Docker (FastAPI) with <span class="sf-inline-code">PUBLIC_DEMO_MODE="true"</span> and <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING="false"</span>.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Challenges Solved</span>
+                                        <p>Added an explicit Vercel misconfiguration guard in <span class="sf-inline-code">src/lib/api.js</span> and ran Uvicorn as non-root <span class="sf-inline-code">appuser</span> with <span class="sf-inline-code">--workers 1 --proxy-headers</span>.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <!-- Stage 08 -->
+                            <article class="sf-stage">
+                                <div class="sf-stage-header">
+                                    <span class="sf-stage-kicker">Stage 08 · UX Polish &amp; Engineering Documentation</span>
+                                    <span class="sf-stage-date">Dec 18, 2026</span>
+                                </div>
+                                <h3 class="sf-stage-title">Readable History Labels, Screenshot Capture &amp; Architecture Docs</h3>
+                                <p class="sf-stage-desc">
+                                    Polished history entries to show readable page titles and clean domains, generated verified 1440×900 Playwright screenshots, and authored dedicated documentation (<span class="sf-inline-code">ARCHITECTURE.md</span>, <span class="sf-inline-code">SECURITY.md</span>, <span class="sf-inline-code">DEPLOYMENT.md</span>, <span class="sf-inline-code">TESTING.md</span>, <span class="sf-inline-code">INTERVIEW_PREP.md</span>, and <span class="sf-inline-code">PORTFOLIO.md</span>).
+                                </p>
+                                <div class="sf-stage-details">
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Engineering Decisions</span>
+                                        <p>Documented honest security caveats and exact resource limits directly alongside the architecture and test reports.</p>
+                                    </div>
+                                    <div class="sf-stage-detail">
+                                        <span class="sf-stage-detail-label">Result</span>
+                                        <p>A self-contained, production-deployed full-stack application ready for technical review and interviews.</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 4: SYSTEM ARCHITECTURE -->
+                    <section class="docs-section" id="architecture">
+                        <span class="docs-section-num">03 / SYSTEM ARCHITECTURE</span>
+                        <h2 class="docs-section-title">Verified Request &amp; Scraping Lifecycle</h2>
+                        <p class="docs-prose">
+                            Every request flows from the Vercel-hosted React frontend through FastAPI's body-limit middleware, CORS policy, SlowAPI rate limiter, and Pydantic v2 validation before entering <span class="sf-inline-code">scraper_engine.py</span>. Static scrapes use IP-pinned HTTPX transport; dynamic renders (when enabled locally) pass through Playwright route guards before BeautifulSoup4 extraction and export formatting.
+                        </p>
+
+                        <div class="docs-diagram-wrap">
+                            <svg class="docs-arch-svg" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ScrapeFlow verified system architecture diagram">
+                                <defs>
+                                    <marker id="sfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                                        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent)" />
+                                    </marker>
+                                </defs>
+
+                                <!-- 1. User + React Frontend -->
+                                <rect x="10" y="96" width="165" height="122" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="26" y="124" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">01 · CLIENT</text>
+                                <text x="26" y="148" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">React + Vite UI</text>
+                                <text x="26" y="170" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Vercel Static CDN</text>
+                                <text x="26" y="188" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Browser localStorage</text>
+
+                                <line x1="175" y1="157" x2="215" y2="157" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+
+                                <!-- 2. FastAPI Guard Layer -->
+                                <rect x="220" y="80" width="190" height="154" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="236" y="108" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">02 · API &amp; GUARDS</text>
+                                <text x="236" y="132" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">FastAPI /api/v1</text>
+                                <text x="236" y="154" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">CORS + 256 KB Body Cap</text>
+                                <text x="236" y="172" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">SlowAPI (Trusted-Proxy IP)</text>
+                                <text x="236" y="190" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Pydantic v2 (extra=forbid)</text>
+                                <text x="236" y="208" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">/scraper · /history · /export</text>
+
+                                <!-- Split 2 -> 3a & 3b -->
+                                <path d="M 410 124 C 442 124, 442 74, 472 74" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 410 190 C 442 190, 442 238, 472 238" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+
+                                <!-- 3a. HTTPX IP-Pinned -->
+                                <rect x="478" y="20" width="215" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="494" y="46" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03A · STATIC FETCH</text>
+                                <text x="494" y="69" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">IP-Pinned HTTPX</text>
+                                <text x="494" y="90" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">_SSRFSafeNetworkBackend</text>
+                                <text x="494" y="108" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Manual redirects ≤3 · ≤2 MB</text>
+
+                                <!-- 3b. Playwright Optional -->
+                                <rect x="478" y="184" width="215" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="494" y="210" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03B · JS RENDER (GATED)</text>
+                                <text x="494" y="233" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">Playwright Chromium</text>
+                                <text x="494" y="254" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Route SSRF · Media abort</text>
+                                <text x="494" y="272" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">≤100 reqs · ≤10 MB transfer</text>
+
+                                <!-- Merge 3a & 3b -> 4 -->
+                                <path d="M 693 74 C 722 74, 722 128, 746 128" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 693 238 C 722 238, 722 184, 746 184" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+
+                                <!-- 4. Extractor + Storage/Export -->
+                                <rect x="752" y="80" width="196" height="154" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-accent-2)" stroke-width="1.4" />
+                                <text x="768" y="108" fill="var(--diag-accent-2)" font-family="monospace" font-size="10.5" font-weight="700">04 · EXTRACT &amp; OUTPUT</text>
+                                <text x="768" y="132" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">BS4 &amp; Exports</text>
+                                <text x="768" y="154" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Selectors + @attr + Pagination</text>
+                                <text x="768" y="172" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Per-page &amp; total caps + warns</text>
+                                <text x="768" y="190" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">SQLite WAL (local mode only)</text>
+                                <text x="768" y="208" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">UTF-8 JSON &amp; RFC 4180 CSV</text>
+                            </svg>
+                        </div>
+
+                        <table class="docs-stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Layer</th>
+                                    <th>Key Modules</th>
+                                    <th>Responsibility</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Frontend</td>
+                                    <td>App.jsx, PromptBar, PromptFeed, HistorySidebar, api.js</td>
+                                    <td>URL validation, selector/pagination builder, duplicate-submit guard, localStorage history, export triggers</td>
+                                </tr>
+                                <tr>
+                                    <td>Backend API</td>
+                                    <td>main.py, config.py, limiter.py, middleware/</td>
+                                    <td>CORS allowlist, 256 KB body limit, SlowAPI rate limits, /api/v1 routing, /health readiness</td>
+                                </tr>
+                                <tr>
+                                    <td>Scraping Engine</td>
+                                    <td>scraper_engine.py, dynamic_renderer.py, security.py</td>
+                                    <td>URL/DNS/NAT64 validation, IP-pinned HTTPX fetches, manual redirects, pagination loop detection, optional Playwright</td>
+                                </tr>
+                                <tr>
+                                    <td>Extractor</td>
+                                    <td>extractor.py</td>
+                                    <td>BeautifulSoup4 parsing for metadata, headings, links, images, item_selector containers, @attr fields, capped warnings</td>
+                                </tr>
+                                <tr>
+                                    <td>Export &amp; Store</td>
+                                    <td>routes/export.py, history_store.py</td>
+                                    <td>UTF-8 JSON, RFC 4180 CSV with UTF-8 BOM, sanitized filenames, SQLite WAL persistence (local mode)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </section>
+
+                    <!-- SECTION 5: TECHNICAL FEATURES -->
+                    <section class="docs-section" id="features">
+                        <span class="docs-section-num">04 / TECHNICAL FEATURES</span>
+                        <h2 class="docs-section-title">Verified Capabilities</h2>
+
+                        <div class="sf-features-grid">
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                                </div>
+                                <div>
+                                    <h3>Zero-Config URL Extraction</h3>
+                                    <p>Instantly extracts page title, meta description, <span class="sf-inline-code">h1</span>–<span class="sf-inline-code">h3</span> headings, resolved links, and resolved images from any public HTTP/HTTPS URL.</p>
+                                </div>
+                            </div>
+
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                </div>
+                                <div>
+                                    <h3>CSS Selector &amp; <span class="sf-inline-code">@attr</span> Builder</h3>
+                                    <p>Extracts structured records using <span class="sf-inline-code">item_selector</span> and up to 25 custom fields, supporting <span class="sf-inline-code">selector @attr</span> syntax plus <span class="sf-inline-code">title</span> and <span class="sf-inline-code">star-rating</span> handling.</p>
+                                </div>
+                            </div>
+
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                                </div>
+                                <div>
+                                    <h3>Multi-Page Pagination</h3>
+                                    <p>Follows <span class="sf-inline-code">next_page_selector</span> across up to 10 pages with <span class="sf-inline-code">visited_urls</span> loop detection and scrape-wide aggregation caps.</p>
+                                </div>
+                            </div>
+
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                </div>
+                                <div>
+                                    <h3>JSON &amp; Excel-Ready CSV Exports</h3>
+                                    <p>Pretty-printed UTF-8 JSON (<span class="sf-inline-code">ensure_ascii=False</span>) and RFC 4180 CSV with UTF-8 BOM, ordered union columns, and JSON-serialized nested values.</p>
+                                </div>
+                            </div>
+
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                </div>
+                                <div>
+                                    <h3>Dual History &amp; OpenAPI Docs</h3>
+                                    <p>SQLite WAL persistence with retention cap locally, seamless browser <span class="sf-inline-code">localStorage</span> fallback in public demo mode, and interactive Swagger (<span class="sf-inline-code">/docs</span>) &amp; ReDoc.</p>
+                                </div>
+                            </div>
+
+                            <div class="sf-feature-item">
+                                <div class="sf-feature-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                </div>
+                                <div>
+                                    <h3>SSRF, Rate &amp; Resource Controls</h3>
+                                    <p>Defense-in-depth URL/DNS/IP/NAT64 validation, TCP IP pinning, 256 KB body caps, SlowAPI quotas, and transparent HTTP error &amp; warning banners.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 6: SECURITY ENGINEERING -->
+                    <section class="docs-section" id="security">
+                        <span class="docs-section-num">05 / SECURITY ENGINEERING</span>
+                        <h2 class="docs-section-title">Defense-in-Depth Against SSRF &amp; Resource Abuse</h2>
+                        <p class="docs-prose">
+                            Accepting arbitrary user-supplied URLs and CSS selectors exposes a backend to Server-Side Request Forgery (SSRF), DNS rebinding, and resource exhaustion. I treated security as a primary architecture layer rather than an afterthought, while keeping an honest accounting of remaining limitations.
+                        </p>
+
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>URL, DNS &amp; NAT64 SSRF Validation</h3>
+                                <p>
+                                    <span class="sf-inline-code">validate_public_url()</span> restricts schemes to <span class="sf-inline-code">http</span>/<span class="sf-inline-code">https</span>, rejects embedded credentials, blocks <span class="sf-inline-code">.local</span>/<span class="sf-inline-code">.internal</span>/<span class="sf-inline-code">.localhost</span>/<span class="sf-inline-code">.arpa</span> suffixes, resolves all TCP <span class="sf-inline-code">getaddrinfo</span> records, and fails closed on private, loopback, link-local, multicast, IPv4-mapped IPv6, and private <strong>NAT64 (<span class="sf-inline-code">64:ff9b::/96</span>)</strong> translations.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>TCP IP Pinning &amp; Manual Redirects</h3>
+                                <p>
+                                    For static HTTPX fetches, <span class="sf-inline-code">_SSRFSafeNetworkBackend</span> wraps <span class="sf-inline-code">httpcore</span>'s <span class="sf-inline-code">AutoBackend</span> to resolve and validate IPs inside <span class="sf-inline-code">connect_tcp</span> and connect directly to the validated IP—closing the DNS-rebinding TOCTOU window. Unix sockets are blocked, and redirects are followed manually (<span class="sf-inline-code">MAX_REDIRECTS = 3</span>), re-validating every <span class="sf-inline-code">Location</span> hop.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Trusted-Proxy Rate Limiting &amp; Body Caps</h3>
+                                <p>
+                                    <span class="sf-inline-code">RequestBodyLimitMiddleware</span> rejects bodies over <span class="sf-inline-code">256 KB</span> (<span class="sf-inline-code">413</span>) for both <span class="sf-inline-code">Content-Length</span> and chunked streams. SlowAPI enforces <span class="sf-inline-code">10/min</span> on <span class="sf-inline-code">/extract</span> and <span class="sf-inline-code">30/min</span> on exports, ignoring <span class="sf-inline-code">X-Forwarded-For</span> unless the TCP peer matches <span class="sf-inline-code">TRUSTED_PROXY_IPS</span> (scanned right-to-left).
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Dynamic Rendering Kill Switch</h3>
+                                <p>
+                                    <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING=false</span> fails closed with HTTP <span class="sf-inline-code">503</span> before Playwright launches on Render Free. When enabled locally, <span class="sf-inline-code">DynamicBrowserSession</span> passes <span class="sf-inline-code">--disable-features=AsyncDns</span>, aborts media/fonts, validates routes, and caps sessions at 100 requests and 10 MB.
+                                </p>
+                            </div>
+                        </div>
+
+                        <table class="docs-stack-table">
+                            <thead>
+                                <tr>
+                                    <th>Resource / Control</th>
+                                    <th>Verified Bound</th>
+                                    <th>Enforcement Layer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>HTTP Request Body</td>
+                                    <td>256 KB (262,144 bytes)</td>
+                                    <td>RequestBodyLimitMiddleware (HTTP 413)</td>
+                                </tr>
+                                <tr>
+                                    <td>Selectors &amp; Fields</td>
+                                    <td>512 chars · 25 fields · 64-char names</td>
+                                    <td>ScrapeRequest Pydantic v2 (extra="forbid")</td>
+                                </tr>
+                                <tr>
+                                    <td>Pagination &amp; Redirects</td>
+                                    <td>10 pages max · 3 redirect hops max</td>
+                                    <td>scraper_engine.py &amp; _fetch_safe_html</td>
+                                </tr>
+                                <tr>
+                                    <td>Timeouts &amp; HTML Size</td>
+                                    <td>15 s HTTPX · 20 s Playwright · 2 MB HTML</td>
+                                    <td>Streamed byte check &amp; DynamicBrowserSession</td>
+                                </tr>
+                                <tr>
+                                    <td>Extraction Caps</td>
+                                    <td>500/page · 2,000 total items/links; 250/1,000 imgs</td>
+                                    <td>extractor.py &amp; scraper_engine.py (10,000-char val cap)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="sf-callout">
+                            <span class="sf-callout-badge">HONEST SECURITY CAVEATS (FROM SECURITY.MD)</span>
+                            <p>
+                                No application is "perfectly secure." Because Chromium resolves DNS inside its own networking stack, application-level Playwright route checks are not a complete DNS-rebinding defense—cloud deployments enabling <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING=true</span> require container/VPC egress firewalling blocking private/metadata IPs. Additionally, automatic <span class="sf-inline-code">robots.txt</span> enforcement and CSV formula-injection sanitization are not yet implemented, and in-memory SlowAPI counters reset on container restart.
+                            </p>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 7: ENGINEERING CHALLENGES -->
+                    <section class="docs-section" id="challenges">
+                        <span class="docs-section-num">06 / ENGINEERING CHALLENGES</span>
+                        <h2 class="docs-section-title">Engineering Challenges &amp; Trade-Offs</h2>
+
+                        <div class="sf-challenges">
+                            <article class="sf-challenge-row">
+                                <h3 class="sf-challenge-title">1. Closing the DNS-Rebinding TOCTOU Window on HTTPX</h3>
+                                <div class="sf-challenge-cols">
+                                    <div class="sf-challenge-col">
+                                        <span>Why It Was Difficult</span>
+                                        <p>Validating a hostname once before calling <span class="sf-inline-code">httpx.get(url)</span> still lets HTTPX re-resolve DNS milliseconds later—leaving a window for DNS-rebinding responses pointing to loopback or metadata IPs.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Solution Implemented</span>
+                                        <p>Subclassed <span class="sf-inline-code">httpcore</span>'s <span class="sf-inline-code">AsyncNetworkBackend</span> (<span class="sf-inline-code">_SSRFSafeNetworkBackend</span>) to resolve and validate IPs inside <span class="sf-inline-code">connect_tcp</span> and open the TCP socket directly to the validated IP string.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Result</span>
+                                        <p>Eliminated DNS-rebinding TOCTOU on static scrapes while keeping TLS SNI/certificate hostname verification intact via <span class="sf-inline-code">sni_hostname</span>.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="sf-challenge-row">
+                                <h3 class="sf-challenge-title">2. Bounding Memory &amp; Loops Across Multi-Page Pagination</h3>
+                                <div class="sf-challenge-cols">
+                                    <div class="sf-challenge-col">
+                                        <span>Why It Was Difficult</span>
+                                        <p>Target sites can omit <span class="sf-inline-code">Content-Length</span>, link back to already-visited pagination URLs, or contain thousands of matching DOM nodes.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Solution Implemented</span>
+                                        <p>Enforced incremental byte counting during <span class="sf-inline-code">aiter_bytes()</span>, tracked <span class="sf-inline-code">visited_urls</span> to break cycles, reused a single Playwright session across pages, and enforced both per-page and scrape-wide caps.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Result</span>
+                                        <p>Graceful truncation with deduplicated extraction warnings surfaced to the user rather than unbounded memory growth.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="sf-challenge-row">
+                                <h3 class="sf-challenge-title">3. Packaging Playwright Chromium on Render Free Docker</h3>
+                                <div class="sf-challenge-cols">
+                                    <div class="sf-challenge-col">
+                                        <span>Why It Was Difficult</span>
+                                        <p>Render Free has tight RAM limits and slim Debian base images (<span class="sf-inline-code">python:3.12-slim-bookworm</span>) lacked <span class="sf-inline-code">libatomic1</span> needed by Playwright's bundled Node driver.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Solution Implemented</span>
+                                        <p>Installed <span class="sf-inline-code">libatomic1</span> before <span class="sf-inline-code">playwright install --with-deps chromium</span> (commit <span class="sf-inline-code">ea4f2b4</span>), ran as non-root <span class="sf-inline-code">appuser</span>, and disabled dynamic rendering by default on free-tier via <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING="false"</span>.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Result</span>
+                                        <p>Clean container builds, passing <span class="sf-inline-code">/health</span> checks, and a clear <span class="sf-inline-code">503</span> error message when JS rendering is requested on the free-tier demo.</p>
+                                    </div>
+                                </div>
+                            </article>
+
+                            <article class="sf-challenge-row">
+                                <h3 class="sf-challenge-title">4. Multi-Visitor Privacy Without User Accounts</h3>
+                                <div class="sf-challenge-cols">
+                                    <div class="sf-challenge-col">
+                                        <span>Why It Was Difficult</span>
+                                        <p>A shared unauthenticated SQLite history table works locally for one user, but on a public demo URL it would expose and allow deleting other visitors' scrape runs.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Solution Implemented</span>
+                                        <p>Implemented <span class="sf-inline-code">PUBLIC_DEMO_MODE=true</span> so the backend skips shared persistence and returns <span class="sf-inline-code">403</span> on <span class="sf-inline-code">/api/v1/history*</span>, prompting the React client to store runs exclusively in each browser's <span class="sf-inline-code">localStorage</span>.</p>
+                                    </div>
+                                    <div class="sf-challenge-col">
+                                        <span>Result</span>
+                                        <p>Visitors stay isolated from each other's history without requiring login friction or fragile header-based pseudo-auth.</p>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 8: TESTING & VALIDATION -->
+                    <section class="docs-section" id="testing">
+                        <span class="docs-section-num">07 / TESTING &amp; VALIDATION</span>
+                        <h2 class="docs-section-title">Deterministic Offline-Safe Test Suites</h2>
+                        <p class="docs-prose">
+                            ScrapeFlow uses deterministic, offline-safe tests across backend and browser layers so routine verification never flakes on third-party sites. The values below are verified directly against <span class="sf-inline-code">docs/TESTING.md</span> and <span class="sf-inline-code">README.md</span> from the ScrapeFlow repository.
+                        </p>
+
+                        <div class="sf-test-grid">
+                            <div class="sf-test-stat">
+                                <span>Backend Suite (pytest)</span>
+                                <strong>150 Passed</strong>
+                                <p>150 passed, 8 benign framework deprecation warnings in 3.41s across 19 test files.</p>
+                            </div>
+                            <div class="sf-test-stat">
+                                <span>Playwright E2E Suite</span>
+                                <strong>16 Passed</strong>
+                                <p>16 scenarios in 10.7s against isolated fixture FastAPI (:8001) + Vite (:3001).</p>
+                            </div>
+                            <div class="sf-test-stat">
+                                <span>Frontend Production Build</span>
+                                <strong>Built in 2.10s</strong>
+                                <p>Vite transformed 7,659 modules cleanly into <span class="sf-inline-code">dist/</span>.</p>
+                            </div>
+                        </div>
+
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>What Backend Tests Cover</h3>
+                                <p>
+                                    SSRF &amp; NAT64 IP validation, redirect hopping, streamed size guards, mocked Playwright cleanup/content-type/status guards, CSS extraction &amp; pagination limits, SQLite WAL &amp; retention pruning, SlowAPI rate limits, and production hardening.
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>What E2E &amp; Live Checks Cover</h3>
+                                <p>
+                                    URL validation, missing-selector errors, duplicate-submit guard, real <span class="sf-inline-code">429</span> rate limiting, warning banners, CSV/JSON file downloads, mobile drawer (<span class="sf-inline-code">390×844</span>), Public Demo <span class="sf-inline-code">403</span> isolation, plus manual live verification on <span class="sf-inline-code">books.toscrape.com</span>.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 9: DEPLOYMENT -->
+                    <section class="docs-section" id="deployment">
+                        <span class="docs-section-num">08 / DEPLOYMENT</span>
+                        <h2 class="docs-section-title">Split Zero-Cost Cloud Architecture</h2>
+                        <p class="docs-prose">
+                            ScrapeFlow runs at <strong>₹0/month</strong> on free-tier infrastructure: a static Vite SPA deployed on <strong>Vercel</strong> communicating over HTTPS REST (<span class="sf-inline-code">/api/v1</span>) with a containerized FastAPI service on <strong>Render Free</strong>.
+                        </p>
+                        <div class="docs-subgrid">
+                            <div class="docs-subitem">
+                                <h3>Vercel Frontend &amp; Render Docker Backend</h3>
+                                <p>
+                                    Vercel builds <span class="sf-inline-code">dist/</span> with <span class="sf-inline-code">VITE_API_BASE_URL</span> pointing to the Render service. Render builds <span class="sf-inline-code">backend/Dockerfile</span> via <span class="sf-inline-code">render.yaml</span> (<span class="sf-inline-code">--workers 1 --proxy-headers</span>, <span class="sf-inline-code">/health</span> readiness check, explicit <span class="sf-inline-code">CORS_ORIGINS=https://scrape-code-ebon.vercel.app</span>, <span class="sf-inline-code">allow_credentials=False</span>).
+                                </p>
+                            </div>
+                            <div class="docs-subitem">
+                                <h3>Free-Tier Trade-Offs &amp; Constraints</h3>
+                                <p>
+                                    Render Free spins down after inactivity (causing cold-start latency on the first request), provides only ephemeral <span class="sf-inline-code">/tmp</span> disk storage, and keeps <span class="sf-inline-code">ENABLE_DYNAMIC_RENDERING="false"</span> to stay within free-tier memory and egress boundaries.
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SECTION 10: PUBLIC DEMO MODE -->
+                    <section class="docs-section" id="demo-mode">
+                        <span class="docs-section-num">09 / PUBLIC DEMO MODE</span>
+                        <h2 class="docs-section-title">Browser-Only Privacy Isolation</h2>
+                        <div class="sf-callout">
+                            <span class="sf-callout-badge">PUBLIC DEMO • BROWSER ONLY</span>
+                            <p>
+                                On the live deployment (<span class="sf-inline-code">PUBLIC_DEMO_MODE=true</span>), shared server-side history is disabled (<span class="sf-inline-code">HTTP 403</span> on <span class="sf-inline-code">/api/v1/history*</span>). The React UI detects this state, displays the <em>"Shared server history is disabled in public demo mode. Queries stay private to this browser."</em> banner, and persists runs solely in each visitor's <span class="sf-inline-code">localStorage</span> (<span class="sf-inline-code">prompt-terminal-history-v1</span>).
+                            </p>
+                        </div>
+                        <p class="docs-prose">
+                            Visitors cannot view each other's history through the app, and clearing browser data removes saved queries. Because submitted URLs must still reach the backend to perform scraping and standard hosting/network logs may exist, Public Demo Mode is explicitly documented as a privacy-protective UX boundary rather than an anonymity guarantee.
+                        </p>
+                    </section>
+
+                    <!-- SECTION 11: WHAT I LEARNED -->
+                    <section class="docs-section" id="learnings">
+                        <span class="docs-section-num">10 / WHAT I LEARNED</span>
+                        <h2 class="docs-section-title">Engineering Takeaways</h2>
+                        <ul class="sf-list">
+                            <li><strong>Security-first backend design:</strong> Implementing multi-layer SSRF checks (IPv6, IPv4-mapped, NAT64), manual redirect validation, and TCP IP pinning taught me how DNS rebinding bypasses naive URL filters.</li>
+                            <li><strong>Defensive API engineering:</strong> Combining ASGI body-size middleware, strict Pydantic <span class="sf-inline-code">extra="forbid"</span> schemas, and trusted-proxy rate limiting keeps endpoints resilient under malformed or abusive payloads.</li>
+                            <li><strong>Deterministic automated testing:</strong> Building an isolated fixture backend for Playwright E2E and resetting SlowAPI limiters per <span class="sf-inline-code">pytest</span> case made full-stack verification fast and reproducible offline.</li>
+                            <li><strong>Pragmatic deployment trade-offs:</strong> Splitting static CDN hosting on Vercel from a Dockerized FastAPI container on Render Free forced clear boundaries around ephemeral storage, single-worker limits, and feature flags.</li>
+                            <li><strong>Technical documentation discipline:</strong> Writing transparent architecture, threat-model, and testing docs clarifies design decisions and surfaces honest system limits before interviews.</li>
+                        </ul>
+                    </section>
+
+                    <!-- SECTION 12: FUTURE IMPROVEMENTS -->
+                    <section class="docs-section" id="future">
+                        <span class="docs-section-num">11 / FUTURE IMPROVEMENTS (PLANNED)</span>
+                        <h2 class="docs-section-title">Potential Roadmap</h2>
+                        <p class="docs-prose">
+                            The items below are planned future enhancements and are <strong>not currently implemented</strong> in ScrapeFlow:
+                        </p>
+                        <ul class="sf-list">
+                            <li>User authentication with per-user persistent database history (e.g., PostgreSQL).</li>
+                            <li>Redis-backed distributed rate limiting to support multi-worker horizontal scaling.</li>
+                            <li>Network-egress-isolated Playwright worker so dynamic JS rendering can be safely enabled in cloud deployments.</li>
+                            <li>Automated <span class="sf-inline-code">robots.txt</span> compliance checks and CSV formula-injection neutralization.</li>
+                            <li>Reusable extraction presets, background job queues for larger multi-page scrapes, and additional formats (NDJSON, Markdown tables).</li>
+                        </ul>
+                    </section>
+
+                    <!-- SECTION 13: FINAL CTA -->
+                    <section class="docs-section" id="explore">
+                        <div class="sf-final-cta">
+                            <span class="docs-section-num">12 / EXPLORE</span>
+                            <h2>Explore ScrapeFlow</h2>
+                            <p>Interested in the engineering behind it? Try the live demo or explore the full source code, test suites, and security docs on GitHub.</p>
+                            <div class="sf-hero-actions">
+                                <a href="https://scrape-code-ebon.vercel.app/" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--primary">
+                                    <span>Live Demo</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                                <a href="https://github.com/sxm-fr/Scrape-code" target="_blank" rel="noopener noreferrer" class="sf-btn sf-btn--ghost">
+                                    <span>GitHub Repository</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17L17 7M17 7H7M17 7V17"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <footer class="docs-footer-bar">
+                <a href="../../index.html#projects" class="docs-ext-link">← Back to Portfolio Projects</a>
+                <button class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    Back to top ↑
+                </button>
+            </footer>
+        </div>
+    </main>
+
+    <script src="../../js/main.js"></script>
+    <script>
+        (function initCaseStudyTocSpy() {
+            const tocLinks = document.querySelectorAll('.docs-toc-list a');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            const sections = Array.from(tocLinks).map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
+            if (!tocLinks.length || !sections.length) return;
+
+            const setActive = (id) => {
+                tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+                navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === id));
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setActive('#' + entry.target.id);
+                    }
+                });
+            }, { rootMargin: '-20% 0px -65% 0px' });
+
+            sections.forEach(sec => observer.observe(sec));
+        })();
+    </script>
+</body>
+</html>
