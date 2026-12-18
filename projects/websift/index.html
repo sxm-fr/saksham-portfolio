@@ -300,9 +300,6 @@
                                     <div class="sf-shot-frame">
                                         <img src="../../images/websift/02-selector-config.png" alt="Expanded WebSift selector configuration with item_selector, title and price custom fields, next_page_selector, and max_pages" loading="lazy">
                                     </div>
-                                    <figcaption class="sf-shot-caption">
-                                        Fig 02 — Expanded CSS selector &amp; pagination builder (<span class="sf-inline-code">article.product_pod</span>, custom fields, <span class="sf-inline-code">li.next a</span>, and page limit).
-                                    </figcaption>
                                 </figure>
                             </article>
 
@@ -330,9 +327,6 @@
                                     <div class="sf-shot-frame">
                                         <img src="../../images/websift/03-scraping-results.png" alt="WebSift multi-page scraping results showing 2 PAGES, HTTP 200, 3 extracted items, JSON output, and CSV/JSON export buttons" loading="lazy">
                                     </div>
-                                    <figcaption class="sf-shot-caption">
-                                        Fig 03 — Multi-page extraction log (<span class="sf-inline-code">2 PAGES</span>, <span class="sf-inline-code">HTTP 200</span>, <span class="sf-inline-code">3 extracted items</span>) with CSV, JSON, and Copy actions.
-                                    </figcaption>
                                 </figure>
                             </article>
 
@@ -382,9 +376,6 @@
                                     <div class="sf-shot-frame">
                                         <img src="../../images/websift/04-history-and-warnings.png" alt="WebSift local session history sidebar with saved queries and amber extraction warning banner" loading="lazy">
                                     </div>
-                                    <figcaption class="sf-shot-caption">
-                                        Fig 04 — Local history mode (<span class="sf-inline-code">LOCAL SESSION</span>) surfacing amber warnings for unmatched selectors and stopped pagination.
-                                    </figcaption>
                                 </figure>
                             </article>
 
@@ -439,104 +430,102 @@
                         <span class="docs-section-num">03 / SYSTEM ARCHITECTURE</span>
                         <h2 class="docs-section-title">Verified Request &amp; Scraping Lifecycle</h2>
                         <p class="docs-prose">
-                            Every request flows from the Vercel-hosted React frontend through FastAPI's body-limit middleware, CORS policy, SlowAPI rate limiter, and Pydantic v2 validation before entering <span class="sf-inline-code">scraper_engine.py</span>. Static scrapes use IP-pinned HTTPX transport; dynamic renders (when enabled locally) pass through Playwright route guards before BeautifulSoup4 extraction and export formatting.
+                            Requests move through a clear five-step pipeline: the React interface collects the target URL and selectors, FastAPI checks request size, rate limits, and input format, the fetch layer safely retrieves the page, and the parser formats structured results for JSON or CSV download.
                         </p>
 
                         <div class="docs-diagram-wrap">
-                            <svg class="docs-arch-svg" viewBox="0 0 960 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WebSift verified system architecture diagram">
+                            <svg class="docs-arch-svg" viewBox="0 0 960 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WebSift system architecture diagram">
                                 <defs>
                                     <marker id="sfArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                                         <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--diag-accent)" />
                                     </marker>
                                 </defs>
 
-                                <!-- 1. User + React Frontend -->
-                                <rect x="10" y="96" width="165" height="122" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
-                                <text x="26" y="124" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">01 · CLIENT</text>
-                                <text x="26" y="148" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">React + Vite UI</text>
-                                <text x="26" y="170" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Vercel Static CDN</text>
-                                <text x="26" y="188" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Browser localStorage</text>
+                                <!-- 1. Client -->
+                                <rect x="10" y="90" width="170" height="120" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="26" y="118" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">01 · CLIENT</text>
+                                <text x="26" y="143" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">React + Vite UI</text>
+                                <text x="26" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Collects URL &amp; fields</text>
+                                <text x="26" y="185" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Saves local history</text>
 
-                                <line x1="175" y1="157" x2="215" y2="157" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <line x1="180" y1="150" x2="214" y2="150" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
 
-                                <!-- 2. FastAPI Guard Layer -->
-                                <rect x="220" y="80" width="190" height="154" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
-                                <text x="236" y="108" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">02 · API &amp; GUARDS</text>
-                                <text x="236" y="132" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">FastAPI /api/v1</text>
-                                <text x="236" y="154" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">CORS + 256 KB Body Cap</text>
-                                <text x="236" y="172" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">SlowAPI (Trusted-Proxy IP)</text>
-                                <text x="236" y="190" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Pydantic v2 (extra=forbid)</text>
-                                <text x="236" y="208" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">/scraper · /history · /export</text>
+                                <!-- 2. API Gateway -->
+                                <rect x="220" y="90" width="185" height="120" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="236" y="118" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">02 · API GATEWAY</text>
+                                <text x="236" y="143" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">FastAPI /api/v1</text>
+                                <text x="236" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Checks size &amp; rate limits</text>
+                                <text x="236" y="185" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Validates input rules</text>
 
                                 <!-- Split 2 -> 3a & 3b -->
-                                <path d="M 410 124 C 442 124, 442 74, 472 74" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
-                                <path d="M 410 190 C 442 190, 442 238, 472 238" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 405 124 C 440 124, 440 77, 469 77" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 405 176 C 440 176, 440 223, 469 223" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
 
-                                <!-- 3a. HTTPX IP-Pinned -->
-                                <rect x="478" y="20" width="215" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
-                                <text x="494" y="46" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03A · STATIC FETCH</text>
-                                <text x="494" y="69" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">IP-Pinned HTTPX</text>
-                                <text x="494" y="90" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">_SSRFSafeNetworkBackend</text>
-                                <text x="494" y="108" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Manual redirects ≤3 · ≤2 MB</text>
+                                <!-- 3a. Static Fetch -->
+                                <rect x="475" y="24" width="210" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="491" y="50" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03A · STATIC FETCH</text>
+                                <text x="491" y="73" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">HTTPX Client</text>
+                                <text x="491" y="95" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Verifies safe public IP</text>
+                                <text x="491" y="113" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Fetches HTML &amp; redirects</text>
 
-                                <!-- 3b. Playwright Optional -->
-                                <rect x="478" y="184" width="215" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
-                                <text x="494" y="210" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03B · JS RENDER (GATED)</text>
-                                <text x="494" y="233" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">Playwright Chromium</text>
-                                <text x="494" y="254" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Route SSRF · Media abort</text>
-                                <text x="494" y="272" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">≤100 reqs · ≤10 MB transfer</text>
+                                <!-- 3b. Dynamic Render -->
+                                <rect x="475" y="170" width="210" height="106" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-stroke)" stroke-width="1.4" />
+                                <text x="491" y="196" fill="var(--diag-accent)" font-family="monospace" font-size="10.5" font-weight="700">03B · JS RENDER</text>
+                                <text x="491" y="219" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">Playwright Browser</text>
+                                <text x="491" y="241" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Loads dynamic pages</text>
+                                <text x="491" y="259" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Skips heavy media files</text>
 
                                 <!-- Merge 3a & 3b -> 4 -->
-                                <path d="M 693 74 C 722 74, 722 128, 746 128" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
-                                <path d="M 693 238 C 722 238, 722 184, 746 184" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 685 77 C 714 77, 714 126, 739 126" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
+                                <path d="M 685 223 C 714 223, 714 174, 739 174" stroke="var(--diag-accent)" stroke-width="1.5" marker-end="url(#sfArrow)" />
 
-                                <!-- 4. Extractor + Storage/Export -->
-                                <rect x="752" y="80" width="196" height="154" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-accent-2)" stroke-width="1.4" />
-                                <text x="768" y="108" fill="var(--diag-accent-2)" font-family="monospace" font-size="10.5" font-weight="700">04 · EXTRACT &amp; OUTPUT</text>
-                                <text x="768" y="132" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">BS4 &amp; Exports</text>
-                                <text x="768" y="154" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Selectors + @attr + Pagination</text>
-                                <text x="768" y="172" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Per-page &amp; total caps + warns</text>
-                                <text x="768" y="190" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">SQLite WAL (local mode only)</text>
-                                <text x="768" y="208" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">UTF-8 JSON &amp; RFC 4180 CSV</text>
+                                <!-- 4. Extract & Export -->
+                                <rect x="745" y="90" width="203" height="120" rx="12" fill="var(--diag-node-fill)" stroke="var(--diag-accent-2)" stroke-width="1.4" />
+                                <text x="761" y="118" fill="var(--diag-accent-2)" font-family="monospace" font-size="10.5" font-weight="700">04 · EXTRACT &amp; EXPORT</text>
+                                <text x="761" y="143" fill="var(--diag-text)" font-family="Plus Jakarta Sans, sans-serif" font-size="14.5" font-weight="700">Parser &amp; Exports</text>
+                                <text x="761" y="166" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Extracts matching items</text>
+                                <text x="761" y="185" fill="var(--diag-muted)" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5">Outputs JSON &amp; CSV files</text>
                             </svg>
                         </div>
 
+                        <div class="sf-table-wrap">
                         <table class="docs-stack-table">
                             <thead>
                                 <tr>
                                     <th>Layer</th>
                                     <th>Key Modules</th>
-                                    <th>Responsibility</th>
+                                    <th>Role</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>Frontend</td>
                                     <td>App.jsx, PromptBar, PromptFeed, HistorySidebar, api.js</td>
-                                    <td>URL validation, selector/pagination builder, duplicate-submit guard, localStorage history, export triggers</td>
+                                    <td>Collects target URLs and selectors, prevents duplicate clicks, keeps local query history, and triggers file downloads.</td>
                                 </tr>
                                 <tr>
                                     <td>Backend API</td>
                                     <td>main.py, config.py, limiter.py, middleware/</td>
-                                    <td>CORS allowlist, 256 KB body limit, SlowAPI rate limits, /api/v1 routing, /health readiness</td>
+                                    <td>Enforces CORS allowlists, request size caps, and rate limits before routing requests to the scraper.</td>
                                 </tr>
                                 <tr>
                                     <td>Scraping Engine</td>
                                     <td>scraper_engine.py, dynamic_renderer.py, security.py</td>
-                                    <td>URL/DNS/NAT64 validation, IP-pinned HTTPX fetches, manual redirects, pagination loop detection, optional Playwright</td>
+                                    <td>Blocks unsafe URLs and private IPs, handles redirects and pagination loops, and fetches HTML or rendered pages.</td>
                                 </tr>
                                 <tr>
                                     <td>Extractor</td>
                                     <td>extractor.py</td>
-                                    <td>BeautifulSoup4 parsing for metadata, headings, links, images, item_selector containers, @attr fields, capped warnings</td>
+                                    <td>Parses page metadata, links, images, and custom CSS selectors into clean structured records.</td>
                                 </tr>
                                 <tr>
                                     <td>Export &amp; Store</td>
                                     <td>routes/export.py, history_store.py</td>
-                                    <td>UTF-8 JSON, RFC 4180 CSV with UTF-8 BOM, sanitized filenames, SQLite WAL persistence (local mode)</td>
+                                    <td>Formats downloadable JSON and Excel-safe CSV files and manages local SQLite history when enabled.</td>
                                 </tr>
                             </tbody>
                         </table>
+                        </div>
                     </section>
 
                     <!-- SECTION 5: TECHNICAL FEATURES -->
@@ -642,6 +631,7 @@
                             </div>
                         </div>
 
+                        <div class="sf-table-wrap">
                         <table class="docs-stack-table">
                             <thead>
                                 <tr>
@@ -678,6 +668,7 @@
                                 </tr>
                             </tbody>
                         </table>
+                        </div>
 
                         <div class="sf-callout">
                             <span class="sf-callout-badge">HONEST SECURITY CAVEATS (FROM SECURITY.MD)</span>
@@ -838,9 +829,6 @@
                         <h2 class="docs-section-title">Browser-Only Privacy Isolation</h2>
                         <div class="sf-callout">
                             <span class="sf-callout-badge">PUBLIC DEMO • BROWSER ONLY</span>
-                            <p>
-                                On the live deployment (<span class="sf-inline-code">PUBLIC_DEMO_MODE=true</span>), shared server-side history is disabled (<span class="sf-inline-code">HTTP 403</span> on <span class="sf-inline-code">/api/v1/history*</span>). The React UI detects this state, displays the <em>"Shared server history is disabled in public demo mode. Queries stay private to this browser."</em> banner, and persists runs solely in each visitor's <span class="sf-inline-code">localStorage</span> (<span class="sf-inline-code">prompt-terminal-history-v1</span>).
-                            </p>
                         </div>
                         <p class="docs-prose">
                             Visitors cannot view each other's history through the app, and clearing browser data removes saved queries. Because submitted URLs must still reach the backend to perform scraping and standard hosting/network logs may exist, Public Demo Mode is explicitly documented as a privacy-protective UX boundary rather than an anonymity guarantee.
