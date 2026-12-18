@@ -39,6 +39,41 @@
     gap: 20px;
 }
 
+.experience-subsection {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.experience-subsection-header {
+    display: flex;
+    align-items: center;
+}
+
+.experience-subsection-tag {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.experience-subsection-tag::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cyan, #00D4FF);
+    box-shadow: 0 0 8px var(--cyan, #00D4FF);
+}
+
 .experience-card {
     background: transparent;
     border: none;
@@ -200,4 +235,17 @@
     background: rgba(166, 106, 69, 0.18);
     border-color: rgba(114, 66, 42, 0.28);
     color: #2B1A11;
+}
+
+[data-theme="light"] .experience-subsection {
+    border-top-color: rgba(114, 66, 42, 0.18);
+}
+
+[data-theme="light"] .experience-subsection-tag {
+    color: #72422A;
+}
+
+[data-theme="light"] .experience-subsection-tag::before {
+    background-color: #4A2A1A;
+    box-shadow: 0 0 6px #72422A;
 }
