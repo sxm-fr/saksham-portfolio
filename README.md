@@ -9,7 +9,7 @@ Live site: [saksham-portfolio-sand.vercel.app](https://saksham-portfolio-sand.ve
 1. **Hero (`#home`)** — Interactive typography (`TechText` in dark mode, `TextPressure` in light mode), role typewriter, `BlurText` tagline, floating icon arc, and scrolling skills ticker.
 2. **About (`#about` — `ABOUT / 01`)** — Role-based bio switcher (`For anyone`, `Developer`, `Web Designers`, `Engineers`), theme-aware portrait, and **How I Work** principles.
 3. **Experience (`#experience` — `EXPERIENCE / 02`)** — Highlights **Team Leader — Smart India Hackathon 2026 (JalDrishti)**, **Core Technical Member at Samarth TMSL**, and **B.Tech CSE (Data Science)** at Techno Main Salt Lake, Kolkata (MAKAUT).
-4. **Ideas / Skills (`#ideas` — `IDEAS / 03`)** — **My Technical Arsenal**, an interactive Matter.js physics playground of draggable skill pills.
+4. **Ideas / Skills (`#ideas` — `IDEAS / 03`)** — **Tech Stack**, an interactive Matter.js physics playground of draggable skill pills.
 5. **Projects (`#projects` — `PROJECTS / 04`)** — Features **JalDrishti** (Geospatial Watershed Monitoring & Evidence Management System built with Python, FastAPI, YOLO11, Google Earth Engine, Sentinel-2, GIS, and JavaScript) with GSAP horizontal scroll support.
 6. **Contact (`#contacts` — `CONTACT / 05`) & Footer** — Direct contact (`sakshamjais12@gmail.com`) with an animated SVG underline on *"Let's talk."*, a 2×2 social rack (`LinkedIn`, `GitHub`, `LeetCode`, `X`), SVG *"Let's Build!"* backdrop with orbiting stardust canvas particles, and full-width `SAKSHAM JAISWAL` watermark.
 
