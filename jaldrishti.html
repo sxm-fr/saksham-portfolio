@@ -158,7 +158,8 @@
                         <li><a href="#problem">02. Problem Statement</a></li>
                         <li><a href="#architecture">03. System Architecture</a></li>
                         <li><a href="#modules">04. Core Modules &amp; Stack</a></li>
-                        <li><a href="#deliverables">05. Expected Outcomes</a></li>
+                        <li><a href="#interface">05. Live Interface</a></li>
+                        <li><a href="#deliverables">06. Expected Outcomes</a></li>
                     </ul>
                 </aside>
 
@@ -274,15 +275,15 @@
                                 </p>
                             </div>
                             <div class="docs-subitem">
-                                <h3>YOLO11 Field Image Detection</h3>
+                                <h3>OpenCV Quality Assurance &amp; YOLO11</h3>
                                 <p>
-                                    Integrates YOLO11 object detection directly into the evidence pipeline to surface visual features and intervention indicators inside uploaded field images.
+                                    Evaluates field photos using Laplacian blur variance and multi-zone smudge checks (<span class="docs-formula">cv2.Laplacian</span>) alongside YOLO11 visual asset detection.
                                 </p>
                             </div>
                             <div class="docs-subitem">
-                                <h3>Sentinel-2 &amp; SRISHTI–DRISHTI Analysis</h3>
+                                <h3>Sentinel-2, Esri Wayback &amp; SRISHTI–DRISHTI</h3>
                                 <p>
-                                    Combines geo-coded coordinates with Sentinel-2 multi-spectral imagery and 30&nbsp;m SRISHTI–DRISHTI spatial layers via Google Earth Engine to monitor vegetation health and water bodies.
+                                    Pairs geo-coded coordinates with Sentinel-2 L2A (Element84 Earth Search STAC), Esri World Imagery Wayback, and 30&nbsp;m SRISHTI–DRISHTI layers for NDVI/NDWI change tracking.
                                 </p>
                             </div>
                             <div class="docs-subitem">
@@ -324,16 +325,59 @@
                                 </tr>
                                 <tr>
                                     <td>Frontend Client</td>
-                                    <td>JavaScript, HTML5, CSS3</td>
-                                    <td>Interactive map visualization, evidence views, and spatial change inspection</td>
+                                    <td>React 18, Vite 5, Leaflet, CSS3</td>
+                                    <td>Interactive Leaflet GIS map, evidence submission portal, before/after satellite viewer, and telemetry HUD</td>
                                 </tr>
                             </tbody>
                         </table>
                     </section>
 
-                    <!-- 05. Expected Outcomes -->
+                    <!-- 05. Live Interface -->
+                    <section class="docs-section" id="interface">
+                        <span class="docs-section-num">05 / LIVE INTERFACE</span>
+                        <h2 class="docs-section-title">Application Views &amp; Geospatial Workflows</h2>
+                        <p class="docs-prose">
+                            Captured directly from the active JalDrishti React + Leaflet + FastAPI build, covering ground-truth submission, spatial GIS mapping, and automated satellite/CV analysis.
+                        </p>
+
+                        <div class="docs-gallery-grid">
+                            <article class="docs-shot-card">
+                                <div class="docs-shot-frame">
+                                    <img src="images/jaldrishti/01-main-interface.png" alt="JalDrishti Watershed Evidence Portal dashboard showing asset metrics and ground truth queue" loading="lazy">
+                                </div>
+                                <h3 class="docs-shot-label">Watershed Evidence Dashboard</h3>
+                                <p class="docs-shot-sub">Tracks verified field assets, CV verification rates, village coverage, and live ground-truth submissions.</p>
+                            </article>
+
+                            <article class="docs-shot-card">
+                                <div class="docs-shot-frame">
+                                    <img src="images/jaldrishti/03-geo-map.png" alt="JalDrishti Pan-India Watershed and Satellite GIS Map with Leaflet satellite tiles and live NDVI/MNDWI telemetry" loading="lazy">
+                                </div>
+                                <h3 class="docs-shot-label">Pan-India Satellite GIS Map</h3>
+                                <p class="docs-shot-sub">Interactive Leaflet map (EPSG:4326) with micro-basin overlays, Sentinel-2 NDVI toggles, and live GPS telemetry.</p>
+                            </article>
+
+                            <article class="docs-shot-card">
+                                <div class="docs-shot-frame">
+                                    <img src="images/jaldrishti/02-evidence-form.png" alt="JalDrishti Add Ground Proof form with village, asset type, and GPS geotag synchronization" loading="lazy">
+                                </div>
+                                <h3 class="docs-shot-label">Geo-Tagged Evidence Form</h3>
+                                <p class="docs-shot-sub">Captures village check dam records with live GPS geotagging and automated blur/smudge quality checks.</p>
+                            </article>
+
+                            <article class="docs-shot-card">
+                                <div class="docs-shot-frame">
+                                    <img src="images/jaldrishti/04-cv-analysis.png" alt="JalDrishti Automated Computer Vision and Location-Based Before and After Satellite Comparison panel" loading="lazy">
+                                </div>
+                                <h3 class="docs-shot-label">CV &amp; Satellite Comparison</h3>
+                                <p class="docs-shot-sub">Compares Sentinel-2 L2A and Esri World Imagery Wayback scenes across dates for catchment change analysis.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- 06. Expected Outcomes -->
                     <section class="docs-section" id="deliverables">
-                        <span class="docs-section-num">05 / EXPECTED OUTCOMES</span>
+                        <span class="docs-section-num">06 / EXPECTED OUTCOMES</span>
                         <h2 class="docs-section-title">PS 26015 Deliverables &amp; Development Status</h2>
                         <p class="docs-prose">
                             The project is currently under active development in collaboration with the SIH team toward the seven core solution deliverables defined by the Department of Land Resources (DoLR):
