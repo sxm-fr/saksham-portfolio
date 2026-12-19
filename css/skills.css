@@ -16,8 +16,9 @@
         .section-title {
             font-size: 2.5rem;
             margin-bottom: 40px;
-            background: linear-gradient(90deg, var(--magenta), var(--cyan));
+            background: linear-gradient(135deg, #ffffff 0%, #E2B6FF 55%, #B673EC 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .game-box {
